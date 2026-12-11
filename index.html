@@ -10,12 +10,10 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- PptxGenJS for PowerPoint (.pptx) Export -->
-    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-    <!-- Google Fonts: Readex Pro, IBM Plex Sans Arabic & Plus Jakarta Sans -->
+    <!-- Google Fonts: IBM Plex Sans Arabic & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -23,16 +21,15 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['IBM Plex Sans Arabic', 'Plus Jakarta Sans', 'sans-serif'],
-                        display: ['Readex Pro', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', 'sans-serif'],
-                        en: ['Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'sans-serif'],
+                        sans: ['IBM Plex Sans Arabic', 'Inter', 'sans-serif'],
+                        en: ['Inter', 'IBM Plex Sans Arabic', 'sans-serif'],
                     },
                     colors: {
                         gridnavy: {
-                            950: '#040814',
-                            900: '#0A1226',
-                            800: '#121E3D',
-                            700: '#1D2E59',
+                            950: '#050A16',
+                            900: '#0B132B',
+                            800: '#15203E',
+                            700: '#213159',
                         },
                         cyanpulse: {
                             400: '#38BDF8',
@@ -61,31 +58,17 @@
             scroll-behavior: smooth;
         }
         body {
-            font-feature-settings: "kern" 1, "liga" 1;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-        h1, h2, h3, .font-display {
-            font-family: 'Readex Pro', 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
-            letter-spacing: -0.015em;
-        }
-        .tabular-nums {
-            font-variant-numeric: tabular-nums;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
         .glass-panel {
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
         .blueprint-bg {
-            background-size: 40px 40px;
+            background-size: 38px 38px;
             background-image:
-                linear-gradient(to right, rgba(245, 158, 11, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(16, 185, 129, 0.035) 1px, transparent 1px);
-        }
-        .exec-card {
-            box-shadow: 0 10px 30px -12px rgba(2, 6, 23, 0.14), 0 0 0 1px rgba(148, 163, 184, 0.12);
-        }
-        .dark .exec-card {
-            box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+                linear-gradient(to right, rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -120,13 +103,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-warmgold-400 via-amber-500 to-gridnavy-800 flex items-center justify-center text-slate-950 shadow-lg shadow-warmgold-500/20 border border-warmgold-300/50 shrink-0">
-                        <i data-lucide="gauge" class="w-5 h-5 text-slate-950"></i>
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-warmgold-500 via-amber-600 to-gridnavy-800 flex items-center justify-center text-white shadow-lg shadow-warmgold-500/20 border border-warmgold-400/40 shrink-0">
+                        <i data-lucide="gauge" class="w-5 h-5 text-white"></i>
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate" data-i18n="nav_brand">داش بورد الأداء التشغيلي والترشح التنفيذي | العمليات والصيانة</span>
-                            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emeraldgrid-500/15 text-emeraldgrid-700 dark:text-emeraldgrid-300 border border-emeraldgrid-500/30">
+                            <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate" data-i18n="nav_brand">داش بورد الأداء التشغيلي والترشح التنفيذي | العمليات والصيانة</span>
+                            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emeraldgrid-500/15 text-emeraldgrid-600 dark:text-emeraldgrid-400 border border-emeraldgrid-500/30">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emeraldgrid-500 animate-pulse"></span>
                                 <span data-i18n="nav_status">نشط • جاهز للتنفيذ الميداني</span>
                             </span>
@@ -142,6 +125,7 @@
                     <a href="#sec-experience" class="nav-link px-2.5 py-1.5 rounded-lg hover:bg-white dark:hover:bg-gridnavy-700 text-slate-700 dark:text-slate-200 transition-colors" data-i18n="nav_exp">الخبرات والأقسام</a>
                     <a href="#sec-vision" class="nav-link px-2.5 py-1.5 rounded-lg hover:bg-white dark:hover:bg-gridnavy-700 text-slate-700 dark:text-slate-200 transition-colors" data-i18n="nav_vision">الرسالة والرؤية</a>
                     <a href="#sec-improvements" class="nav-link px-2.5 py-1.5 rounded-lg hover:bg-white dark:hover:bg-gridnavy-700 text-slate-700 dark:text-slate-200 transition-colors" data-i18n="nav_imp">الداش بورد والتحسين</a>
+                    <a href="#sec-benchmarks" class="nav-link px-2.5 py-1.5 rounded-lg hover:bg-white dark:hover:bg-gridnavy-700 text-slate-700 dark:text-slate-200 transition-colors" data-i18n="nav_bench">معايير شركات الطاقة</a>
                     <a href="#sec-skills" class="nav-link px-2.5 py-1.5 rounded-lg hover:bg-white dark:hover:bg-gridnavy-700 text-slate-700 dark:text-slate-200 transition-colors" data-i18n="nav_skills">القدرات واللغات</a>
                 </nav>
 
@@ -149,11 +133,6 @@
                     <button onclick="openBriefModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emeraldgrid-500/15 hover:bg-emeraldgrid-500/25 text-emeraldgrid-700 dark:text-emeraldgrid-300 border border-emeraldgrid-500/30 transition-all cursor-pointer">
                         <i data-lucide="presentation" class="w-4 h-4"></i>
                         <span data-i18n="btn_brief">ملخص اللجنة</span>
-                    </button>
-
-                    <button onclick="exportDashboardToPPTX()" id="btn-export-pptx" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-cyanpulse-500/15 hover:bg-cyanpulse-500/25 text-cyanpulse-700 dark:text-cyanpulse-300 border border-cyanpulse-500/35 transition-all cursor-pointer" title="تصدير عرض PowerPoint بصيغة PPTX">
-                        <i data-lucide="file-sliders" class="w-4 h-4"></i>
-                        <span class="hidden md:inline" data-i18n="btn_pptx">تصدير PPTX</span>
                     </button>
 
                     <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-gridnavy-800 dark:hover:bg-gridnavy-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">
@@ -165,7 +144,7 @@
                         <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
                     </button>
 
-                    <button onclick="window.print()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-warmgold-400 via-warmgold-500 to-amber-500 hover:from-warmgold-300 hover:to-warmgold-500 text-slate-950 shadow-md shadow-warmgold-500/25 transition-all cursor-pointer">
+                    <button onclick="window.print()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-warmgold-500 to-amber-600 hover:from-warmgold-400 hover:to-amber-500 text-slate-950 shadow-md shadow-warmgold-500/20 transition-all cursor-pointer">
                         <i data-lucide="printer" class="w-4 h-4"></i>
                         <span class="hidden sm:inline" data-i18n="btn_print">طباعة / PDF</span>
                     </button>
@@ -179,8 +158,8 @@
                 <a href="#sec-experience" class="shrink-0 px-3 py-1 rounded-lg bg-slate-100 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-200" data-i18n="nav_exp">الخبرات والأقسام</a>
                 <a href="#sec-vision" class="shrink-0 px-3 py-1 rounded-lg bg-slate-100 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-200" data-i18n="nav_vision">الرسالة والرؤية</a>
                 <a href="#sec-improvements" class="shrink-0 px-3 py-1 rounded-lg bg-slate-100 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-200" data-i18n="nav_imp">الداش بورد والتحسين</a>
+                <a href="#sec-benchmarks" class="shrink-0 px-3 py-1 rounded-lg bg-slate-100 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-200" data-i18n="nav_bench">معايير شركات الطاقة</a>
                 <a href="#sec-skills" class="shrink-0 px-3 py-1 rounded-lg bg-slate-100 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-200" data-i18n="nav_skills">القدرات واللغات</a>
-                <button onclick="exportDashboardToPPTX()" class="shrink-0 px-3 py-1 rounded-lg bg-cyanpulse-500/15 text-cyanpulse-700 dark:text-cyanpulse-300 border border-cyanpulse-500/30" data-i18n="btn_pptx">تصدير PPTX</button>
             </div>
         </div>
     </header>
@@ -189,84 +168,47 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
 
         <!-- HERO & EXECUTIVE NOMINATION PITCH -->
-        <section id="sec-nomination" class="scroll-mt-24 relative overflow-hidden rounded-3xl bg-gradient-to-br from-gridnavy-900 via-gridnavy-800 to-gridnavy-950 text-white p-6 sm:p-8 lg:p-10 shadow-2xl border border-slate-700/70">
-            <div class="absolute -top-32 -right-24 w-[28rem] h-[28rem] bg-warmgold-500/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-32 -left-24 w-[28rem] h-[28rem] bg-emeraldgrid-500/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[18rem] bg-cyanpulse-500/8 rounded-full blur-3xl pointer-events-none"></div>
+        <section id="sec-nomination" class="scroll-mt-24 relative overflow-hidden rounded-3xl bg-gradient-to-br from-gridnavy-900 via-gridnavy-800 to-gridnavy-950 text-white p-6 sm:p-8 lg:p-10 shadow-2xl border border-slate-800">
+            <div class="absolute -top-28 -right-28 w-96 h-96 bg-warmgold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-28 -left-28 w-96 h-96 bg-emeraldgrid-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative z-10 space-y-7">
-                <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 border-b border-white/10 pb-7">
-                    <div class="space-y-3.5 max-w-3xl">
-                        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-warmgold-500/20 to-emeraldgrid-500/15 border border-warmgold-400/40 text-warmgold-300 text-xs sm:text-sm font-bold tracking-wide">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/10 pb-6">
+                    <div class="space-y-3">
+                        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-warmgold-500/15 border border-warmgold-400/40 text-warmgold-300 text-xs sm:text-sm font-bold">
                             <i data-lucide="award" class="w-4 h-4 text-warmgold-400"></i>
                             <span data-i18n="hero_target_badge">مرشح قسم العمليات والصيانة | Operations & Maintenance Section Candidate</span>
                         </div>
 
-                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.18]" data-i18n="hero_name">
+                        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight" data-i18n="hero_name">
                             محمد أحمد حسن الشهري
                         </h1>
 
-                        <p class="text-sm sm:text-base font-semibold text-emeraldgrid-300 flex items-center gap-2 leading-relaxed">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-emeraldgrid-400 shrink-0"></i>
+                        <p class="text-sm sm:text-base font-semibold text-emeraldgrid-400 flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
                             <span data-i18n="hero_specialty">مهندس كهربائي | أنظمة القوى الكهربائية، موثوقية الشبكات، وإدارة الأصول الميدانية</span>
                         </p>
-
-                        <!-- Strategic Framework Directly After Candidate Name -->
-                        <div id="hero-strategic-framework" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                            <div class="p-3 rounded-xl bg-white/[0.06] border border-warmgold-400/25">
-                                <p class="text-xs sm:text-[13px] text-slate-100 leading-relaxed" data-i18n="fw_vision">
-                                    • <strong class="text-warmgold-300">الرؤية (Vision):</strong> صورة مستقبلية طموحة لما تطمح المنظمة للوصول إليه على المدى البعيد، وتجيب عن: «إلى أين نتجه؟».
-                                </p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white/[0.06] border border-emeraldgrid-400/25">
-                                <p class="text-xs sm:text-[13px] text-slate-100 leading-relaxed" data-i18n="fw_mission">
-                                    • <strong class="text-emeraldgrid-300">الرسالة (Mission):</strong> سبب وجود المنظمة ونشاطها الحالي وما تقدمه للمستفيدين، وتجيب عن: «ماذا نفعل ولمن؟».
-                                </p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white/[0.06] border border-cyanpulse-400/25">
-                                <p class="text-xs sm:text-[13px] text-slate-100 leading-relaxed" data-i18n="fw_values">
-                                    • <strong class="text-cyanpulse-300">القيم (Values):</strong> المبادئ والمعتقدات التي تحكم سلوك أفراد المنظمة وقراراتهم اليومية.
-                                </p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white/[0.06] border border-amber-400/25">
-                                <p class="text-xs sm:text-[13px] text-slate-100 leading-relaxed" data-i18n="fw_goals">
-                                    • <strong class="text-amber-300">الأهداف (Goals):</strong> النتائج المحددة والقابلة للقياس التي تترجم الرؤية والرسالة إلى خطوات عملية.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Executive Quick Identity Strip -->
-                        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold text-slate-300">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.06] border border-white/10">
-                                <i data-lucide="clock-4" class="w-3.5 h-3.5 text-warmgold-400"></i>
-                                <span data-i18n="hero_exp_pill">خبرة متواصلة 2011 – الآن (15+ سنة)</span>
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.06] border border-white/10">
-                                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-emeraldgrid-400"></i>
-                                <span data-i18n="hero_deg_pill">ماجستير هندسة كهربائية + ماجستير إدارة هندسية</span>
-                            </span>
-                        </div>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 lg:w-80">
-                        <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-xs sm:text-sm text-slate-200">
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+                        <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">
                             <i data-lucide="map-pin" class="w-4 h-4 text-warmgold-400 shrink-0"></i>
                             <span data-i18n="contact_loc">المملكة العربية السعودية</span>
                             <span class="mx-1 text-white/20">|</span>
-                            <span class="text-emeraldgrid-300 font-bold" data-i18n="org_short">الشركة السعودية للطاقة</span>
+                            <span class="text-emeraldgrid-400 font-bold" data-i18n="org_short">الشركة السعودية للطاقة</span>
                         </div>
 
-                        <div class="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10 text-xs sm:text-sm text-slate-200">
+                        <div class="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">
                             <a href="tel:+966553696605" class="flex items-center gap-2.5 hover:text-warmgold-300 transition-colors">
                                 <i data-lucide="phone" class="w-4 h-4 text-emeraldgrid-400 shrink-0"></i>
-                                <span dir="ltr" class="font-semibold tabular-nums">+966 55 369 6605</span>
+                                <span dir="ltr" class="font-semibold">+966 55 369 6605</span>
                             </a>
                             <button onclick="copyText('+966 55 369 6605', 'phone')" class="p-1.5 rounded-lg bg-white/10 hover:bg-warmgold-500 hover:text-slate-950 text-slate-200 transition-colors cursor-pointer no-print" title="Copy Phone">
                                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                             </button>
                         </div>
 
-                        <div class="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10 text-xs sm:text-sm text-slate-200">
+                        <div class="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">
                             <a href="mailto:mohammed.a.alshehri@hotmail.com" class="flex items-center gap-2.5 hover:text-warmgold-300 transition-colors min-w-0">
                                 <i data-lucide="mail" class="w-4 h-4 text-cyanpulse-400 shrink-0"></i>
                                 <span dir="ltr" class="font-medium truncate">mohammed.a.alshehri@hotmail.com</span>
@@ -276,48 +218,39 @@
                             </button>
                         </div>
 
-                        <a href="https://mohammedalshehri007.github.io/Magarda/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-warmgold-400 via-warmgold-500 to-amber-500 hover:from-warmgold-300 hover:to-warmgold-500 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-warmgold-500/25 transition-all group">
+                        <a href="https://mohammedalshehri007.github.io/Magarda/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-warmgold-500/20 via-emeraldgrid-500/15 to-cyanpulse-500/15 hover:from-warmgold-500/30 hover:to-cyanpulse-500/25 border border-warmgold-400/40 text-xs sm:text-sm font-bold text-warmgold-300 transition-all group">
                             <span class="flex items-center gap-2 truncate">
-                                <i data-lucide="layout-dashboard" class="w-4 h-4 text-slate-950 shrink-0"></i>
+                                <i data-lucide="layout-dashboard" class="w-4 h-4 text-warmgold-400 shrink-0"></i>
                                 <span class="truncate" data-i18n="hero_dashboard_btn">داش بورد الأداء التشغيلي المباشر</span>
                             </span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-950 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-emeraldgrid-400 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
                         </a>
-
-                        <button onclick="exportDashboardToPPTX()" class="flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-xl bg-cyanpulse-500/20 hover:bg-cyanpulse-500/30 border border-cyanpulse-400/45 text-cyanpulse-200 text-xs sm:text-sm font-bold transition-all cursor-pointer no-print">
-                            <span class="flex items-center gap-2 truncate">
-                                <i data-lucide="download" class="w-4 h-4 text-cyanpulse-300 shrink-0"></i>
-                                <span class="truncate" data-i18n="hero_pptx_btn">تحميل عرض PowerPoint (PPTX)</span>
-                            </span>
-                            <i data-lucide="presentation" class="w-3.5 h-3.5 text-cyanpulse-300 shrink-0"></i>
-                        </button>
                     </div>
                 </div>
 
-                <!-- Executive Statement & Strategic Alignment -->
-                <div class="relative rounded-2xl bg-gradient-to-bl from-white/[0.08] via-white/[0.04] to-transparent border-r-4 border-r-warmgold-400 border border-white/10 p-5 sm:p-7 backdrop-blur-md space-y-4">
+                <div class="relative rounded-2xl bg-gradient-to-l from-white/[0.07] to-white/[0.03] border border-warmgold-400/25 p-5 sm:p-6 backdrop-blur-md space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl bg-warmgold-500/20 border border-warmgold-400/35 flex items-center justify-center text-warmgold-300">
+                            <div class="w-8 h-8 rounded-lg bg-warmgold-500/20 border border-warmgold-400/30 flex items-center justify-center text-warmgold-400">
                                 <i data-lucide="file-badge-2" class="w-4 h-4"></i>
                             </div>
-                            <h2 class="font-display text-sm sm:text-base font-bold text-warmgold-300" data-i18n="pitch_title">
+                            <h2 class="text-sm sm:text-base font-bold text-warmgold-300" data-i18n="pitch_title">
                                 البيانات التقديمية للترشح (ملخص الجاهزية لقسم العمليات والصيانة)
                             </h2>
                         </div>
-                        <span class="self-start sm:self-auto text-[11px] font-bold px-3 py-1 rounded-full bg-emeraldgrid-500/15 text-emeraldgrid-300 border border-emeraldgrid-500/30" data-i18n="pitch_tag">لجنة التقييم والاختيار</span>
+                        <span class="self-start sm:self-auto text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300" data-i18n="pitch_tag">لجنة التقييم والاختيار</span>
                     </div>
 
-                    <p class="text-sm sm:text-[15px] text-slate-100 leading-[1.85]" data-i18n="pitch_body">
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed" data-i18n="pitch_body">
                         أتقدم بملفي المهني والهندسي للترشح في <strong>قسم العمليات والصيانة</strong> مستنداً إلى مسيرة عملية متواصلة تمتد لأكثر من <strong>15 عاماً (2011 – الآن)</strong> داخل <strong>الشركة السعودية للطاقة</strong>. بدأت مسيرتي من الميدان في أعمال التشغيل الفني والصيانة الوقائية والتصحيحية، وتدرجت عبر محطات فنية وهندسية شاملة غطّت كامل دورة حياة الشبكة الكهربائية: بدءاً من التشغيل الميداني وضمان استمرارية الخدمة، مروراً بضمان الجودة الفنية ومتابعة تنفيذ مشاريع البنية التحتية، وصولاً إلى أعمال الوقاية وأتمتة الشبكات الذكية وتخطيط وتحسين الشبكات. يدعم هذه الخبرة العملية تأهيل أكاديمي مزدوج يجمع بين <strong>ماجستير الهندسة الكهربائية</strong> و<strong>ماجستير الإدارة الهندسية (قيد الإنجاز)</strong>، مما يمنحني القدرة على ربط التحليل الهندسي الدقيق بالتنفيذ الميداني الآمن لرفع موثوقية الأصول وتقليص زمن الانقطاعات.
                     </p>
 
-                    <div class="pt-4 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                        <p class="text-xs sm:text-sm text-emeraldgrid-200 leading-[1.8]" data-i18n="pitch_strategic_add">
+                    <div class="pt-3 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <p class="text-xs sm:text-sm text-emeraldgrid-300 leading-relaxed" data-i18n="pitch_strategic_add">
                             سأعمل على تنفيذ <strong>إعادة دراسة شاملة للشبكات</strong> لتحسين توزيع الأحمال ورفع الاعتمادية، وأسعى للتميز عبر <strong>أتمتة كافة الأعمال وعكسها لحظياً</strong> بما يتوافق مع <strong>دليل الشركة ومستهدفاتها</strong>، مع التركيز المباشر على <strong>تحسين الموثوقية ورفع كفاءة الشبكة وتحقيق رضا العملاء وتقليل الشكاوى</strong>، و<strong>تقليل الفاقد والتكاليف التشغيلية</strong>، والالتزام بـ <strong>المعايير المضمونة</strong>، و<strong>تقليل الانقطاعات والبلاغات</strong> و<strong>رفع المستهدفات</strong>.
                         </p>
-                        <a href="https://mohammedalshehri007.github.io/Magarda/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-warmgold-400/40 text-warmgold-300 text-xs font-bold transition-all shrink-0">
-                            <i data-lucide="bar-chart-2" class="w-4 h-4 text-warmgold-400"></i>
+                        <a href="https://mohammedalshehri007.github.io/Magarda/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-warmgold-500 hover:bg-warmgold-400 text-slate-950 text-xs font-bold shadow-lg shadow-warmgold-500/20 transition-all shrink-0">
+                            <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
                             <span data-i18n="dashboard_link_label">استعراض منصة الداش بورد الشاملة (الأداء التشغيلي)</span>
                             <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
                         </a>
@@ -325,7 +258,7 @@
                 </div>
 
                 <div>
-                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300 mb-3.5">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
                         <i data-lucide="sparkles" class="w-4 h-4 text-warmgold-400"></i>
                         <span data-i18n="pillars_heading">مرتكزات التميز والقيمة المضافة للترشح</span>
                     </div>
@@ -335,7 +268,7 @@
         </section>
 
         <!-- SECTION 01: المؤهلات الأكاديمية -->
-        <section id="sec-qualifications" class="scroll-mt-24 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 exec-card border border-slate-200/80 dark:border-slate-800/90">
+        <section id="sec-qualifications" class="scroll-mt-24 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
                     <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-warmgold-600 dark:text-warmgold-400 mb-1">
@@ -347,7 +280,7 @@
                         <span data-i18n="sec1_title">المؤهلات الأكاديمية والتأهيل الهندسي</span>
                     </h2>
                 </div>
-                <span class="self-start sm:self-center text-xs font-bold px-3.5 py-1.5 rounded-xl bg-warmgold-500/10 text-warmgold-700 dark:text-warmgold-300 border border-warmgold-500/25" data-i18n="sec1_badge">
+                <span class="self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-xl bg-warmgold-500/10 text-warmgold-600 dark:text-warmgold-400 border border-warmgold-500/20" data-i18n="sec1_badge">
                     تأهيل مزدوج: الهندسة الكهربائية + الإدارة الهندسية
                 </span>
             </div>
@@ -355,19 +288,19 @@
             <div id="qualifications-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4"></div>
         </section>
 
-        <!-- SECTION 02: الخبرات والأقسام (2011 – الآن) -->
-        <section id="sec-experience" class="scroll-mt-24 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 exec-card border border-slate-200/80 dark:border-slate-800/90">
+        <!-- SECTION 02: الخبرات والأقسام والمراكز (تحت المؤهلات مباشرة) -->
+        <section id="sec-experience" class="scroll-mt-24 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emeraldgrid-600 dark:text-emeraldgrid-400 mb-1">
                         <span class="w-2 h-2 rounded-full bg-emeraldgrid-500"></span>
-                        <span data-i18n="sec5_kicker">02 • السجل العملي والميداني (2011 – الآن)</span>
+                        <span data-i18n="sec2_exp_kicker">02 • السجل العملي والميداني (2011 – الآن)</span>
                     </div>
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
                         <i data-lucide="wrench" class="w-6 h-6 text-emeraldgrid-500"></i>
-                        <span data-i18n="sec5_title">الخبرات والأقسام والمراكز</span>
+                        <span data-i18n="sec2_exp_title">الخبرات والأقسام والمراكز</span>
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="sec5_sub">
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="sec2_exp_sub">
                         الشركة السعودية للطاقة — تسلسل زمني للأقسام والمراكز من 2011 إلى الآن
                     </p>
                 </div>
@@ -379,13 +312,13 @@
                 </div>
             </div>
 
-            <div id="experience-timeline" class="relative border-s-2 border-emeraldgrid-500/30 dark:border-emeraldgrid-500/25 ms-3 space-y-5"></div>
+            <div id="experience-timeline" class="relative border-s-2 border-slate-200 dark:border-slate-800 ms-3 space-y-5"></div>
         </section>
 
         <!-- SECTION 03: الرسالة والرؤية -->
         <section id="sec-vision" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="relative overflow-hidden bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 exec-card border border-slate-200/80 dark:border-slate-800/90 hover:border-emeraldgrid-500/50 transition-all group">
-                <div class="absolute top-0 end-0 w-36 h-36 bg-emeraldgrid-500/5 rounded-bl-full pointer-events-none"></div>
+            <div class="relative overflow-hidden bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-emeraldgrid-500/50 transition-all group">
+                <div class="absolute top-0 end-0 w-32 h-32 bg-emeraldgrid-500/5 rounded-bl-full pointer-events-none"></div>
                 <div class="flex items-center gap-3.5 mb-4">
                     <div class="w-12 h-12 rounded-2xl bg-emeraldgrid-500/10 text-emeraldgrid-600 dark:text-emeraldgrid-400 flex items-center justify-center border border-emeraldgrid-500/20 group-hover:scale-105 transition-transform">
                         <i data-lucide="compass" class="w-6 h-6"></i>
@@ -395,13 +328,13 @@
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="mission_title">الرسالة المهنية (Mission)</h2>
                     </div>
                 </div>
-                <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-[1.85]" data-i18n="mission_text">
+                <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-i18n="mission_text">
                     تنفيذ إعادة دراسة شاملة للشبكات ورفع جاهزية الأصول الكهربائية، وأتمتة كافة الأعمال وعكس بياناتها ومؤشراتها عبر لوحة متابعة الأداء التشغيلي التفاعلية (https://mohammedalshehri007.github.io/Magarda/) بما يتوافق مع دليل الشركة ومستهدفاتها، لتقليل الفاقد والتكاليف التشغيلية، والالتزام بالمعايير المضمونة، وتحسين الموثوقية ورفع كفاءة الشبكة وتحقيق رضا العملاء وتقليل الشكاوى والانقطاعات والبلاغات ورفع المستهدفات وفق معايير السلامة (Zero-Harm HSE).
                 </p>
             </div>
 
-            <div class="relative overflow-hidden bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 exec-card border border-slate-200/80 dark:border-slate-800/90 hover:border-warmgold-500/50 transition-all group">
-                <div class="absolute top-0 end-0 w-36 h-36 bg-warmgold-500/5 rounded-bl-full pointer-events-none"></div>
+            <div class="relative overflow-hidden bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-warmgold-500/50 transition-all group">
+                <div class="absolute top-0 end-0 w-32 h-32 bg-warmgold-500/5 rounded-bl-full pointer-events-none"></div>
                 <div class="flex items-center gap-3.5 mb-4">
                     <div class="w-12 h-12 rounded-2xl bg-warmgold-500/10 text-warmgold-600 dark:text-warmgold-400 flex items-center justify-center border border-warmgold-500/20 group-hover:scale-105 transition-transform">
                         <i data-lucide="eye" class="w-6 h-6"></i>
@@ -411,7 +344,7 @@
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="vision_title">الرؤية المهنية (Vision)</h2>
                     </div>
                 </div>
-                <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-[1.85]" data-i18n="vision_text">
+                <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed" data-i18n="vision_text">
                     الارتقاء بمنظومة العمليات والصيانة نحو الريادة في موثوقية الشبكات واستدامة الأصول، عبر أتمتة الأعمال وعكسها بدقة في الأداء التشغيلي وفق دليل الشركة ومستهدفاتها، لتحقيق أقل معدل للانقطاعات والفاقد والتكاليف التشغيلية والبلاغات والشكاوى، وأعلى مستويات تحسين الموثوقية ورفع كفاءة الشبكة والالتزام بالمعايير المضمونة ورضا العملاء.
                 </p>
             </div>
@@ -419,12 +352,12 @@
 
         <!-- SECTION 04: الداش بورد التفاعلي والخطط التحسينية -->
         <section id="sec-improvements" class="scroll-mt-24 space-y-6">
-            <div class="bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 exec-card border border-slate-200/80 dark:border-slate-800/90 space-y-6">
+            <div class="bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-5">
                     <div>
                         <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyanpulse-600 dark:text-cyanpulse-400 mb-1">
                             <span class="w-2 h-2 rounded-full bg-cyanpulse-500 animate-pulse"></span>
-                            <span data-i18n="cmd_kicker">04 • غرفة متابعة الأداء التشغيلي التفاعلية (O&M Dashboard) • تحديث مباشر 2026-12-05</span>
+                            <span data-i18n="cmd_kicker">04 • غرفة متابعة الأداء التشغيلي التفاعلية (O&M Dashboard)</span>
                         </div>
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
                             <i data-lucide="activity" class="w-6 h-6 text-warmgold-500"></i>
@@ -445,7 +378,7 @@
                 <div id="kpi-command-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
             </div>
 
-            <div class="bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 exec-card border border-slate-200/80 dark:border-slate-800/90">
+            <div class="bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
                     <div>
                         <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emeraldgrid-600 dark:text-emeraldgrid-400 mb-1">
@@ -474,7 +407,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-5 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 exec-card border border-slate-200/80 dark:border-slate-800/90 flex flex-col justify-between">
+                <div class="lg:col-span-5 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
                     <div class="mb-4">
                         <span class="text-xs font-bold uppercase tracking-wider text-emeraldgrid-600 dark:text-emeraldgrid-400" data-i18n="chart_dist_kicker">التوزيع الزمني للخبرات</span>
                         <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mt-1">
@@ -488,7 +421,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 exec-card border border-slate-200/80 dark:border-slate-800/90 flex flex-col justify-between">
+                <div class="lg:col-span-7 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
                     <div class="mb-4">
                         <span class="text-xs font-bold uppercase tracking-wider text-warmgold-600 dark:text-warmgold-400" data-i18n="sec6_kicker">الأثر التشغيلي المستهدف</span>
                         <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mt-1">
@@ -504,8 +437,34 @@
             </div>
         </section>
 
-        <!-- SECTION 06: القدرات الرقمية واللغات -->
-        <section id="sec-skills" class="scroll-mt-24 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 exec-card border border-slate-200/80 dark:border-slate-800/90">
+        <!-- SECTION 05: صيغة الحلول والعرض وفق المعايير العالمية لشركات الطاقة -->
+        <section id="sec-benchmarks" class="scroll-mt-24 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyanpulse-600 dark:text-cyanpulse-400 mb-1">
+                        <span class="w-2 h-2 rounded-full bg-cyanpulse-500"></span>
+                        <span data-i18n="bench_kicker">05 • المرجعية الدولية لأقوى شركات الطاقة</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <i data-lucide="globe-2" class="w-6 h-6 text-cyanpulse-500"></i>
+                        <span data-i18n="bench_title">عرض وصيغة الحلول وفق معايير شركات الطاقة</span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-gridnavy-950 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 no-print">
+                    <button onclick="filterBenchmarks('all')" id="bench-filter-all" class="bench-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-warmgold-500 text-slate-950 shadow-sm transition-all cursor-pointer" data-i18n="bf_all">الكل (4)</button>
+                    <button onclick="filterBenchmarks('om')" id="bench-filter-om" class="bench-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer" data-i18n="bf_om">العمليات والصيانة</button>
+                    <button onclick="filterBenchmarks('opt')" id="bench-filter-opt" class="bench-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer" data-i18n="bf_opt">التحسين وكفاءة الشبكة</button>
+                    <button onclick="filterBenchmarks('auto')" id="bench-filter-auto" class="bench-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer" data-i18n="bf_auto">الأتمتة والرقابة</button>
+                    <button onclick="filterBenchmarks('cust')" id="bench-filter-cust" class="bench-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer" data-i18n="bf_cust">رضا العملاء والمعايير</button>
+                </div>
+            </div>
+
+            <div id="benchmarks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- SECTION 06: القدرات الرقمية والأنظمة الهندسية واللغات -->
+        <section id="sec-skills" class="scroll-mt-24 bg-white dark:bg-gridnavy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
             <div class="mb-6">
                 <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emeraldgrid-600 dark:text-emeraldgrid-400 mb-1">
                     <span class="w-2 h-2 rounded-full bg-emeraldgrid-500"></span>
@@ -517,7 +476,7 @@
                 </h2>
             </div>
 
-            <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-l from-warmgold-500/12 via-emeraldgrid-500/10 to-cyanpulse-500/10 border border-warmgold-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-l from-warmgold-500/10 via-emeraldgrid-500/10 to-cyanpulse-500/10 border border-warmgold-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="flex items-start gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-warmgold-500 text-slate-950 flex items-center justify-center shrink-0 shadow-md shadow-warmgold-500/20">
                         <i data-lucide="monitor-check" class="w-5 h-5"></i>
@@ -548,7 +507,7 @@
                                 <p class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="lang_ar_name">اللغة العربية</p>
                                 <p class="text-xs font-semibold text-emeraldgrid-600 dark:text-emeraldgrid-400" data-i18n="lang_ar_desc">اللغة الأم (Native)</p>
                             </div>
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emeraldgrid-500/10 text-emeraldgrid-600 dark:text-emeraldgrid-400 tabular-nums">100%</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emeraldgrid-500/10 text-emeraldgrid-600 dark:text-emeraldgrid-400">100%</span>
                         </div>
 
                         <div class="p-3.5 rounded-xl bg-white dark:bg-gridnavy-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
@@ -556,7 +515,7 @@
                                 <p class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="lang_en_name">اللغة الإنجليزية</p>
                                 <p class="text-xs font-semibold text-warmgold-600 dark:text-warmgold-400" data-i18n="lang_en_desc">متقدم (Advanced)</p>
                             </div>
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-warmgold-500/10 text-warmgold-600 dark:text-warmgold-400 tabular-nums">C1</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-warmgold-500/10 text-warmgold-600 dark:text-warmgold-400">C1</span>
                         </div>
                     </div>
                 </div>
@@ -582,7 +541,7 @@
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <div id="modal-points" class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-[1.8] tabular-nums"></div>
+            <div id="modal-points" class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></div>
             <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                 <button onclick="closeBriefModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-warmgold-500 text-slate-950 hover:bg-warmgold-400 cursor-pointer" data-i18n="modal_close">إغلاق</button>
             </div>
@@ -592,7 +551,7 @@
     <!-- Footer -->
     <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 bg-white/60 dark:bg-gridnavy-900/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <p class="font-semibold" data-i18n="footer_copy">© 2026 محمد أحمد حسن الشهري — داش بورد الأداء التشغيلي وملف الترشح التنفيذي لقسم العمليات والصيانة (محدّث 2026-12-05)</p>
+            <p class="font-semibold" data-i18n="footer_copy">© 2026 محمد أحمد حسن الشهري — داش بورد الأداء التشغيلي وملف الترشح التنفيذي لقسم العمليات والصيانة</p>
             <p data-i18n="footer_domain">أنظمة القوى الكهربائية • العمليات والصيانة • المملكة العربية السعودية</p>
         </div>
     </footer>
@@ -601,16 +560,10 @@
         let currentLang = 'ar';
         let selectedImpTab = 'all';
         let selectedWorkFilter = 'all';
+        let selectedBenchFilter = 'all';
         let currentScenario = 'day90';
         let domainChart = null;
         let kpiChart = null;
-
-        const DASHBOARD_URL = "https://mohammedalshehri007.github.io/Magarda/";
-        const EXECUTIVE_PROFILE_URL = "https://mohammedalshehri007.github.io/executive-profile/";
-        const PHONE_DISPLAY = "+966 55 369 6605";
-        const PHONE_LINK = "tel:+966553696605";
-        const EMAIL_ADDR = "mohammed.a.alshehri@hotmail.com";
-        const EMAIL_LINK = "mailto:mohammed.a.alshehri@hotmail.com";
 
         const dictionary = {
             ar: {
@@ -622,20 +575,13 @@
                 nav_exp: "الخبرات والأقسام",
                 nav_vision: "الرسالة والرؤية",
                 nav_imp: "الداش بورد والتحسين",
+                nav_bench: "معايير شركات الطاقة",
                 nav_skills: "القدرات واللغات",
                 btn_brief: "ملخص اللجنة",
-                btn_pptx: "تصدير PPTX",
-                hero_pptx_btn: "تحميل عرض PowerPoint (PPTX)",
                 btn_print: "طباعة / PDF",
                 hero_target_badge: "مرشح قسم العمليات والصيانة | Operations & Maintenance Section Candidate",
                 hero_name: "محمد أحمد حسن الشهري",
-                fw_vision: "• <strong>الرؤية (Vision):</strong> صورة مستقبلية طموحة لما تطمح المنظمة للوصول إليه على المدى البعيد، وتجيب عن: «إلى أين نتجه؟».",
-                fw_mission: "• <strong>الرسالة (Mission):</strong> سبب وجود المنظمة ونشاطها الحالي وما تقدمه للمستفيدين، وتجيب عن: «ماذا نفعل ولمن؟».",
-                fw_values: "• <strong>القيم (Values):</strong> المبادئ والمعتقدات التي تحكم سلوك أفراد المنظمة وقراراتهم اليومية.",
-                fw_goals: "• <strong>الأهداف (Goals):</strong> النتائج المحددة والقابلة للقياس التي تترجم الرؤية والرسالة إلى خطوات عملية.",
                 hero_specialty: "مهندس كهربائي | أنظمة القوى الكهربائية، موثوقية الشبكات، وإدارة الأصول الميدانية",
-                hero_exp_pill: "خبرة متواصلة 2011 – الآن (15+ سنة)",
-                hero_deg_pill: "ماجستير هندسة كهربائية + ماجستير إدارة هندسية",
                 hero_dashboard_btn: "داش بورد الأداء التشغيلي المباشر",
                 dashboard_link_label: "استعراض منصة الداش بورد الشاملة (الأداء التشغيلي)",
                 dashboard_card_title: "منصة الداش بورد التفاعلية لعرض البيانات والمؤشرات (الأداء التشغيلي)",
@@ -651,19 +597,19 @@
                 sec1_kicker: "01 • التأهيل العلمي والأكاديمي",
                 sec1_title: "المؤهلات الأكاديمية والتأهيل الهندسي",
                 sec1_badge: "تأهيل مزدوج: الهندسة الكهربائية + الإدارة الهندسية",
+                sec2_exp_kicker: "02 • السجل العملي والميداني (2011 – الآن)",
+                sec2_exp_title: "الخبرات والأقسام والمراكز",
+                sec2_exp_sub: "الشركة السعودية للطاقة — تسلسل زمني للأقسام والمراكز من 2011 إلى الآن",
+                wf_all: "الكل (7)",
+                wf_ops: "العمليات والصيانة والمراكز",
+                wf_proj: "التخطيط والإنشاءات والأتمتة والتحسين",
                 mission_kicker: "03 • الالتزام التشغيلي والميداني",
                 mission_title: "الرسالة المهنية (Mission)",
                 mission_text: "تنفيذ إعادة دراسة شاملة للشبكات ورفع جاهزية الأصول الكهربائية، وأتمتة كافة الأعمال وعكس بياناتها ومؤشراتها عبر لوحة متابعة الأداء التشغيلي التفاعلية (https://mohammedalshehri007.github.io/Magarda/) بما يتوافق مع دليل الشركة ومستهدفاتها، لتقليل الفاقد والتكاليف التشغيلية، والالتزام بالمعايير المضمونة، وتحسين الموثوقية ورفع كفاءة الشبكة وتحقيق رضا العملاء وتقليل الشكاوى والانقطاعات والبلاغات ورفع المستهدفات وفق معايير السلامة (Zero-Harm HSE).",
                 vision_kicker: "03 • التوجه المستقبلي للقسم",
                 vision_title: "الرؤية المهنية (Vision)",
                 vision_text: "الارتقاء بمنظومة العمليات والصيانة نحو الريادة في موثوقية الشبكات واستدامة الأصول، عبر أتمتة الأعمال وعكسها بدقة في الأداء التشغيلي وفق دليل الشركة ومستهدفاتها، لتحقيق أقل معدل للانقطاعات والفاقد والتكاليف التشغيلية والبلاغات والشكاوى، وأعلى مستويات تحسين الموثوقية ورفع كفاءة الشبكة والالتزام بالمعايير المضمونة ورضا العملاء.",
-                sec5_kicker: "02 • السجل العملي والميداني (2011 – الآن)",
-                sec5_title: "الخبرات والأقسام والمراكز",
-                sec5_sub: "الشركة السعودية للطاقة — تسلسل زمني للأقسام والمراكز من 2011 إلى الآن",
-                wf_all: "الكل (7)",
-                wf_ops: "العمليات والصيانة والمراكز",
-                wf_proj: "التخطيط والإنشاءات والأتمتة والتحسين",
-                cmd_kicker: "04 • غرفة متابعة الأداء التشغيلي التفاعلية (O&M Dashboard) • تحديث مباشر 2026-12-05",
+                cmd_kicker: "04 • غرفة متابعة الأداء التشغيلي التفاعلية (O&M Dashboard)",
                 cmd_title: "لوحة قياس الأثر التشغيلي والخطط التحسينية",
                 cmd_sub: "تبديل المرحلة الزمنية يحدّث المؤشرات والرسوم البيانية لحظياً لعكس الأداء التشغيلي وفق دليل الشركة ومستهدفاتها",
                 scen_base: "الوضع الأساسي",
@@ -683,6 +629,13 @@
                 sec6_kicker: "الأثر التشغيلي المستهدف",
                 sec6_chart_title: "مؤشرات التحسن المستهدفة للأداء التشغيلي (مستهدف 90 يوماً)",
                 sec6_chart_sub: "الالتزام بالمعايير المضمونة، الأتمتة ورفع المستهدفات، تحسين الموثوقية وكفاءة الشبكة ورضا العملاء، وخفض الفاقد والتكاليف والانقطاعات والبلاغات والشكاوى",
+                bench_kicker: "05 • المرجعية الدولية لأقوى شركات الطاقة",
+                bench_title: "عرض وصيغة الحلول وفق معايير شركات الطاقة",
+                bf_all: "الكل (4)",
+                bf_om: "العمليات والصيانة",
+                bf_opt: "التحسين وكفاءة الشبكة",
+                bf_auto: "الأتمتة والرقابة",
+                bf_cust: "رضا العملاء والمعايير",
                 sec6_num_kicker: "06 • الأدوات الهندسية والتحليلية واللغات",
                 tools_heading: "القدرات الرقمية والأنظمة الهندسية واللغات",
                 lang_heading: "اللغات ومهارات التواصل الفني",
@@ -693,13 +646,10 @@
                 modal_title: "ملخص تنفيذي سريع للجنة التقييم",
                 modal_sub: "م. محمد أحمد حسن الشهري • قسم العمليات والصيانة",
                 modal_close: "إغلاق",
-                footer_copy: "© 2026 محمد أحمد حسن الشهري — داش بورد الأداء التشغيلي وملف الترشح التنفيذي لقسم العمليات والصيانة (محدّث 2026-12-05)",
+                footer_copy: "© 2026 محمد أحمد حسن الشهري — داش بورد الأداء التشغيلي وملف الترشح التنفيذي لقسم العمليات والصيانة",
                 footer_domain: "أنظمة القوى الكهربائية • العمليات والصيانة • المملكة العربية السعودية",
                 copied_phone: "تم نسخ رقم الجوال بنجاح!",
-                copied_email: "تم نسخ البريد الإلكتروني بنجاح!",
-                pptx_generating: "جاري توليد عرض PowerPoint (PPTX) بكامل بيانات الداش بورد...",
-                pptx_success: "تم تحميل ملف PowerPoint (PPTX) بنجاح!",
-                pptx_error: "تعذر توليد ملف PPTX. تأكد من تحميل مكتبة PptxGenJS."
+                copied_email: "تم نسخ البريد الإلكتروني بنجاح!"
             },
             en: {
                 nav_brand: "Operational Performance & Executive Candidacy Dashboard | O&M",
@@ -710,20 +660,13 @@
                 nav_exp: "Departments & Track",
                 nav_vision: "Mission & Vision",
                 nav_imp: "Dashboard & Plans",
+                nav_bench: "Power Utility Standards",
                 nav_skills: "Digital & Languages",
                 btn_brief: "Committee Brief",
-                btn_pptx: "Export PPTX",
-                hero_pptx_btn: "Download PowerPoint Deck (PPTX)",
                 btn_print: "Print / PDF",
                 hero_target_badge: "Operations & Maintenance Section Candidate | مرشح قسم العمليات والصيانة",
                 hero_name: "Mohammed Ahmed Hassan Alshehri",
-                fw_vision: "• <strong>Vision:</strong> An ambitious future picture of what the organization aspires to achieve long-term, answering: “Where are we heading?”",
-                fw_mission: "• <strong>Mission:</strong> The organization’s reason for being, current activity, and value delivered to stakeholders, answering: “What do we do and for whom?”",
-                fw_values: "• <strong>Values:</strong> The principles and beliefs that govern organizational behavior and daily decisions.",
-                fw_goals: "• <strong>Goals:</strong> Specific, measurable outcomes that translate vision and mission into practical steps.",
                 hero_specialty: "Electrical Engineer | Power Systems, Grid Reliability & Field Asset Management",
-                hero_exp_pill: "Continuous Track 2011 – Present (15+ Yrs)",
-                hero_deg_pill: "M.Sc. Electrical Eng. + M.Sc. Eng. Management",
                 hero_dashboard_btn: "Live Operational Performance Dashboard",
                 dashboard_link_label: "Explore Comprehensive Live Dashboard (Operational Performance)",
                 dashboard_card_title: "Interactive Live Data & KPI Dashboard (Operational Performance)",
@@ -739,19 +682,19 @@
                 sec1_kicker: "01 • Academic & Engineering Foundation",
                 sec1_title: "Academic Qualifications",
                 sec1_badge: "Dual Track: Electrical Engineering + Engineering Management",
+                sec2_exp_kicker: "02 • Technical & Field Track Record (2011 – Present)",
+                sec2_exp_title: "Departments, Centers & Experience",
+                sec2_exp_sub: "Saudi Power — Chronological departments and centers from 2011 to present",
+                wf_all: "All (7)",
+                wf_ops: "Operations, Maint. & Centers",
+                wf_proj: "Planning, Const., Auto. & Opt.",
                 mission_kicker: "03 • Field & Operational Commitment",
                 mission_title: "Professional Mission",
                 mission_text: "Executing comprehensive network re-studies and elevating electrical asset readiness, automating workflows and reflecting data and KPIs through the interactive Operational Performance dashboard (https://mohammedalshehri007.github.io/Magarda/) aligned with the company manual and strategic targets to cut losses and OPEX, meet Guaranteed Standards, improve reliability, raise grid efficiency, achieve customer satisfaction, reduce complaints, outages, and fault reports, and raise target KPIs under Zero-Harm HSE.",
                 vision_kicker: "03 • Future Section Direction",
                 vision_title: "Professional Vision",
                 vision_text: "Advancing the Operations & Maintenance section toward benchmark grid reliability and asset sustainability by automating workflows and reflecting Operational Performance aligned with the company manual and strategic targets—achieving minimal outages, losses, OPEX, fault reports, and complaints alongside top-tier reliability, grid efficiency, Guaranteed Standards compliance, and customer satisfaction.",
-                sec5_kicker: "02 • Technical & Field Track Record (2011 – Present)",
-                sec5_title: "Departments, Centers & Experience",
-                sec5_sub: "Saudi Power — Chronological departments and centers from 2011 to present",
-                wf_all: "All (7)",
-                wf_ops: "Operations, Maint. & Centers",
-                wf_proj: "Planning, Const., Auto. & Opt.",
-                cmd_kicker: "04 • Interactive Operational Performance Command Center • Live Sync 2026-12-05",
+                cmd_kicker: "04 • Interactive Operational Performance Command Center",
                 cmd_title: "Operational Impact & Improvement Dashboard",
                 cmd_sub: "Switching phases dynamically updates KPIs and charts to reflect Operational Performance aligned with the company manual and targets",
                 scen_base: "Baseline",
@@ -771,6 +714,13 @@
                 sec6_kicker: "Projected Operational Impact",
                 sec6_chart_title: "Target Operational Performance Improvements (90-Day Target)",
                 sec6_chart_sub: "Guaranteed Standards adherence, automation & target uplift, reliability, grid efficiency & customer satisfaction, and reduction of losses, OPEX, outages, reports & complaints",
+                bench_kicker: "05 • International Utility Reference Framework",
+                bench_title: "Solution Presentation & Format per Power Utility Standards",
+                bf_all: "All (4)",
+                bf_om: "Operations & Maintenance",
+                bf_opt: "Grid Optimization",
+                bf_auto: "Automation",
+                bf_cust: "Customers & Standards",
                 sec6_num_kicker: "06 • Engineering, Analytical Tools & Languages",
                 tools_heading: "Digital Capabilities & Languages",
                 lang_heading: "Languages & Technical Communication",
@@ -781,13 +731,10 @@
                 modal_title: "Quick Executive Summary for Evaluation Committee",
                 modal_sub: "Eng. Mohammed Ahmed Hassan Alshehri • Operations & Maintenance Section",
                 modal_close: "Close",
-                footer_copy: "© 2026 Mohammed Ahmed Hassan Alshehri — Operational Performance & Executive Candidacy Dashboard for Operations & Maintenance (Updated 2026-12-05)",
+                footer_copy: "© 2026 Mohammed Ahmed Hassan Alshehri — Operational Performance & Executive Candidacy Dashboard for Operations & Maintenance",
                 footer_domain: "Power Systems • Operations & Maintenance • Saudi Arabia",
                 copied_phone: "Phone number copied to clipboard!",
-                copied_email: "Email address copied to clipboard!",
-                pptx_generating: "Generating PowerPoint (PPTX) deck with 100% of dashboard data...",
-                pptx_success: "PowerPoint (PPTX) presentation downloaded successfully!",
-                pptx_error: "Unable to generate PPTX. Please verify PptxGenJS is loaded."
+                copied_email: "Email address copied to clipboard!"
             }
         };
 
@@ -801,8 +748,7 @@
                 descAr: "إعادة دراسة الأحمال وتدعيم الشبكة لتقليل الفاقد والتكاليف التشغيلية والانقطاعات.",
                 descEn: "Re-evaluating loads and grid reinforcement to reduce losses, OPEX, and outages.",
                 icon: "git-branch",
-                accent: "text-warmgold-300",
-                badgeBg: "bg-warmgold-500/15 border-warmgold-400/30"
+                accent: "text-warmgold-400"
             },
             {
                 metric: "LIVE",
@@ -813,8 +759,7 @@
                 descAr: "أتمتة الأعمال وعكس البيانات في الأداء التشغيلي وفق دليل الشركة ومستهدفاتها.",
                 descEn: "Automating workflows and reflecting live KPIs in Operational Performance aligned with manual & targets.",
                 icon: "layout-dashboard",
-                accent: "text-emeraldgrid-300",
-                badgeBg: "bg-emeraldgrid-500/15 border-emeraldgrid-400/30"
+                accent: "text-emeraldgrid-400"
             },
             {
                 metric: "SLA+",
@@ -825,11 +770,10 @@
                 descAr: "الالتزام بالمعايير المضمونة وسرعة الاستجابة لتقليل الانقطاعات والبلاغات ورفع المستهدفات.",
                 descEn: "Upholding Guaranteed Standards and rapid response to cut outages and reports while raising targets.",
                 icon: "shield-check",
-                accent: "text-cyanpulse-300",
-                badgeBg: "bg-cyanpulse-500/15 border-cyanpulse-400/30"
+                accent: "text-cyanpulse-400"
             },
             {
-                metric: "REL+",
+                metric: "Reliability+",
                 unitAr: "كفاءة",
                 unitEn: "Grid Eff.",
                 titleAr: "تحسين الموثوقية ورفع كفاءة الشبكة ورضا العملاء",
@@ -837,8 +781,7 @@
                 descAr: "الالتزام بتحسين الموثوقية ورفع كفاءة الشبكة وتحقيق رضا العملاء وتقليل الشكاوى.",
                 descEn: "Committed to improving reliability, raising grid efficiency, achieving customer satisfaction, and reducing complaints.",
                 icon: "zap",
-                accent: "text-amber-300",
-                badgeBg: "bg-amber-500/15 border-amber-400/30"
+                accent: "text-amber-300"
             }
         ];
 
@@ -849,10 +792,10 @@
                 chartTitleAr: "خط الأساس التشغيلي قبل تنفيذ مبادرات التحسين (%)",
                 chartTitleEn: "Operational Baseline Prior to Improvement Initiatives (%)",
                 cards: [
-                    { code: "OUT-0", val: "0%", pct: 15, titleAr: "خفض الانقطاعات والبلاغات", titleEn: "Outage & Report Reduction", subAr: "نقطة المرجع الابتدائية قبل التحسين", subEn: "Initial reference before improvements", color: "text-cyanpulse-600 dark:text-cyanpulse-400", bar: "bg-cyanpulse-500" },
-                    { code: "LOSS-0", val: "0%", pct: 15, titleAr: "خفض الفاقد والتكاليف التشغيلية", titleEn: "Loss & OPEX Reduction", subAr: "قبل إعادة دراسة الأحمال والأصول", subEn: "Before load & asset re-study", color: "text-emeraldgrid-600 dark:text-emeraldgrid-400", bar: "bg-emeraldgrid-500" },
-                    { code: "AUTO-0", val: "40%", pct: 40, titleAr: "الأتمتة والعكس اللحظي", titleEn: "Automation & Live Sync", subAr: "جاهزية ربط المؤشرات بالأداء التشغيلي", subEn: "Initial live KPI sync readiness", color: "text-indigo-600 dark:text-indigo-400", bar: "bg-indigo-500" },
-                    { code: "REL-0", val: "72%", pct: 72, titleAr: "الموثوقية وكفاءة الشبكة ورضا العملاء", titleEn: "Reliability, Efficiency & Satisfaction", subAr: "الأساس قبل رفع الكفاءة وتقليل الشكاوى", subEn: "Baseline before efficiency & complaint cut", color: "text-warmgold-600 dark:text-warmgold-400", bar: "bg-warmgold-500" }
+                    { code: "OUT-0", val: "0%", pct: 15, titleAr: "خفض الانقطاعات والبلاغات", titleEn: "Outage & Report Reduction", subAr: "نقطة المرجع الابتدائية قبل التحسين", subEn: "Initial reference before improvements", color: "text-cyanpulse-500", bar: "bg-cyanpulse-500" },
+                    { code: "LOSS-0", val: "0%", pct: 15, titleAr: "خفض الفاقد والتكاليف التشغيلية", titleEn: "Loss & OPEX Reduction", subAr: "قبل إعادة دراسة الأحمال والأصول", subEn: "Before load & asset re-study", color: "text-emeraldgrid-500", bar: "bg-emeraldgrid-500" },
+                    { code: "AUTO-0", val: "40%", pct: 40, titleAr: "الأتمتة والعكس اللحظي", titleEn: "Automation & Live Sync", subAr: "جاهزية ربط المؤشرات بالأداء التشغيلي", subEn: "Initial live KPI sync readiness", color: "text-indigo-500", bar: "bg-indigo-500" },
+                    { code: "REL-0", val: "72%", pct: 72, titleAr: "الموثوقية وكفاءة الشبكة ورضا العملاء", titleEn: "Reliability, Efficiency & Satisfaction", subAr: "الأساس قبل رفع الكفاءة وتقليل الشكاوى", subEn: "Baseline before efficiency & complaint cut", color: "text-warmgold-500", bar: "bg-warmgold-500" }
                 ],
                 chartValues: [72, 40, 0, 0]
             },
@@ -862,10 +805,10 @@
                 chartTitleAr: "مؤشرات التحسن المرحلي بنهاية 30 يوماً (%)",
                 chartTitleEn: "Interim Improvement KPIs at Day 30 (%)",
                 cards: [
-                    { code: "OUT-30", val: "-10%", pct: 45, titleAr: "خفض الانقطاعات والبلاغات", titleEn: "Outage & Report Reduction", subAr: "معالجة الاختناقات العاجلة والمعايير المضمونة", subEn: "Addressing urgent bottlenecks & standards", color: "text-cyanpulse-600 dark:text-cyanpulse-400", bar: "bg-cyanpulse-500" },
-                    { code: "LOSS-30", val: "-7%", pct: 40, titleAr: "خفض الفاقد والتكاليف التشغيلية", titleEn: "Loss & OPEX Reduction", subAr: "مخرجات المرحلة الأولى لإعادة دراسة الشبكات", subEn: "First-wave network re-study findings", color: "text-emeraldgrid-600 dark:text-emeraldgrid-400", bar: "bg-emeraldgrid-500" },
-                    { code: "AUTO-30", val: "70%", pct: 70, titleAr: "الأتمتة والعكس اللحظي", titleEn: "Automation & Live Sync", subAr: "تفعيل عكس المؤشرات في الأداء التشغيلي", subEn: "Enabling Operational Performance KPI sync", color: "text-indigo-600 dark:text-indigo-400", bar: "bg-indigo-500" },
-                    { code: "REL-30", val: "84%", pct: 84, titleAr: "الموثوقية وكفاءة الشبكة ورضا العملاء", titleEn: "Reliability, Efficiency & Satisfaction", subAr: "تحسين الموثوقية وتقليل الشكاوى تدريجياً", subEn: "Improving reliability & lowering complaints", color: "text-warmgold-600 dark:text-warmgold-400", bar: "bg-warmgold-500" }
+                    { code: "OUT-30", val: "-10%", pct: 45, titleAr: "خفض الانقطاعات والبلاغات", titleEn: "Outage & Report Reduction", subAr: "معالجة الاختناقات العاجلة والمعايير المضمونة", subEn: "Addressing urgent bottlenecks & standards", color: "text-cyanpulse-500", bar: "bg-cyanpulse-500" },
+                    { code: "LOSS-30", val: "-7%", pct: 40, titleAr: "خفض الفاقد والتكاليف التشغيلية", titleEn: "Loss & OPEX Reduction", subAr: "مخرجات المرحلة الأولى لإعادة دراسة الشبكات", subEn: "First-wave network re-study findings", color: "text-emeraldgrid-500", bar: "bg-emeraldgrid-500" },
+                    { code: "AUTO-30", val: "70%", pct: 70, titleAr: "الأتمتة والعكس اللحظي", titleEn: "Automation & Live Sync", subAr: "تفعيل عكس المؤشرات في الأداء التشغيلي", subEn: "Enabling Operational Performance KPI sync", color: "text-indigo-500", bar: "bg-indigo-500" },
+                    { code: "REL-30", val: "84%", pct: 84, titleAr: "الموثوقية وكفاءة الشبكة ورضا العملاء", titleEn: "Reliability, Efficiency & Satisfaction", subAr: "تحسين الموثوقية وتقليل الشكاوى تدريجياً", subEn: "Improving reliability & lowering complaints", color: "text-warmgold-500", bar: "bg-warmgold-500" }
                 ],
                 chartValues: [84, 70, 7, 10]
             },
@@ -875,21 +818,68 @@
                 chartTitleAr: "مؤشرات التحسن المستهدفة للأداء التشغيلي (مستهدف 90 يوماً)",
                 chartTitleEn: "Target Operational Performance Improvements (90-Day Target)",
                 cards: [
-                    { code: "OUT-90", val: "-25%", pct: 85, titleAr: "خفض الانقطاعات والبلاغات", titleEn: "Outage & Report Reduction", subAr: "الالتزام بالمعايير المضمونة وسرعة الاستجابة", subEn: "Guaranteed Standards & rapid response", color: "text-cyanpulse-600 dark:text-cyanpulse-400", bar: "bg-cyanpulse-500" },
-                    { code: "LOSS-90", val: "-18%", pct: 78, titleAr: "خفض الفاقد والتكاليف التشغيلية", titleEn: "Loss & OPEX Reduction", subAr: "تحسين توزيع الأحمال وكفاءة الأصول", subEn: "Load balancing & asset efficiency", color: "text-emeraldgrid-600 dark:text-emeraldgrid-400", bar: "bg-emeraldgrid-500" },
-                    { code: "AUTO-90", val: "100%", pct: 100, titleAr: "الأتمتة والعكس اللحظي", titleEn: "Automation & Live Sync", subAr: "عكس كافة الأعمال وفق دليل الشركة ومستهدفاتها", subEn: "Full alignment with company manual & targets", color: "text-indigo-600 dark:text-indigo-400", bar: "bg-indigo-500" },
-                    { code: "REL-90", val: "+95%", pct: 95, titleAr: "الموثوقية وكفاءة الشبكة ورضا العملاء", titleEn: "Reliability, Efficiency & Satisfaction", subAr: "تحقيق رضا العملاء وتقليل الشكاوى ورفع الأهداف", subEn: "Customer satisfaction, fewer complaints & higher KPIs", color: "text-warmgold-600 dark:text-warmgold-400", bar: "bg-warmgold-500" }
+                    { code: "OUT-90", val: "-25%", pct: 85, titleAr: "خفض الانقطاعات والبلاغات", titleEn: "Outage & Report Reduction", subAr: "الالتزام بالمعايير المضمونة وسرعة الاستجابة", subEn: "Guaranteed Standards & rapid response", color: "text-cyanpulse-500", bar: "bg-cyanpulse-500" },
+                    { code: "LOSS-90", val: "-18%", pct: 78, titleAr: "خفض الفاقد والتكاليف التشغيلية", titleEn: "Loss & OPEX Reduction", subAr: "تحسين توزيع الأحمال وكفاءة الأصول", subEn: "Load balancing & asset efficiency", color: "text-emeraldgrid-500", bar: "bg-emeraldgrid-500" },
+                    { code: "AUTO-90", val: "100%", pct: 100, titleAr: "الأتمتة والعكس اللحظي", titleEn: "Automation & Live Sync", subAr: "عكس كافة الأعمال وفق دليل الشركة ومستهدفاتها", subEn: "Full alignment with company manual & targets", color: "text-indigo-500", bar: "bg-indigo-500" },
+                    { code: "REL-90", val: "+95%", pct: 95, titleAr: "الموثوقية وكفاءة الشبكة ورضا العملاء", titleEn: "Reliability, Efficiency & Satisfaction", subAr: "تحقيق رضا العملاء وتقليل الشكاوى ورفع الأهداف", subEn: "Customer satisfaction, fewer complaints & higher KPIs", color: "text-warmgold-500", bar: "bg-warmgold-500" }
                 ],
                 chartValues: [95, 98, 18, 25]
             }
         };
 
+        const benchmarksData = [
+            {
+                category: "om",
+                code: "ISO 55000 / IEEE 1366 / CBM",
+                domainAr: "العمليات والصيانة",
+                domainEn: "Operations & Maintenance",
+                titleAr: "صيغة حل العمليات والصيانة: إدارة الأصول وموثوقية الشبكات والصيانة التنبؤية",
+                titleEn: "O&M Solution Format: Asset Management, Grid Reliability & Predictive Maintenance",
+                descAr: "عرض الحلول وفق ISO 55000 وIEEE 1366 (SAIDI / SAIFI / CAIDI) والصيانة المبنية على الحالة (CBM) وتحليل الأسباب الجذرية (RCA): تحديد الأصل الحرج، قياس المؤشر، تنفيذ الإجراء الوقائي أو التصحيحي، وتوثيق الأثر في خفض الانقطاعات.",
+                descEn: "Presenting solutions under ISO 55000, IEEE 1366 (SAIDI/SAIFI/CAIDI), Condition-Based Maintenance (CBM), and Root Cause Analysis (RCA): pinpoint critical asset, measure metric, execute preventive/corrective action, and log outage reduction.",
+                icon: "shield-check"
+            },
+            {
+                category: "opt",
+                code: "IEC 60076 / Load Balancing / Lean Six Sigma",
+                domainAr: "التحسين وكفاءة الشبكة",
+                domainEn: "Grid Optimization & Efficiency",
+                titleAr: "صيغة حل التحسين وكفاءة الشبكة: إعادة دراسة الأحمال وخفض الفاقد والتكاليف",
+                titleEn: "Optimization Solution Format: Load Re-Study, Loss & OPEX Reduction",
+                descAr: "عرض الحلول وفق IEC 60076 وLean Six Sigma: تشخيص الاختناقات والفاقد وموازنة الأحمال، وتحديد التدخل الهندسي الأمثل، وقياس خفض الفاقد والتكاليف التشغيلية ورفع كفاءة الشبكة.",
+                descEn: "Presenting solutions under IEC 60076 and Lean Six Sigma: diagnose bottlenecks/losses and balance loads, define optimal engineering intervention, and quantify loss/OPEX cuts and higher grid efficiency.",
+                icon: "git-branch"
+            },
+            {
+                category: "auto",
+                code: "IEC 61850 / SCADA-ADMS / Real-Time KPIs",
+                domainAr: "الأتمتة والرقابة",
+                domainEn: "Automation & Control",
+                titleAr: "صيغة حل الأتمتة: ربط العمليات وعكس المؤشرات لحظياً وفق الدليل والمستهدفات",
+                titleEn: "Automation Solution Format: Workflow Automation & Real-Time KPI Sync",
+                descAr: "عرض الحلول وفق IEC 61850 وأنظمة SCADA/ADMS والربط الجغرافي GIS: تحديد المسار اليدوي، أتمتة التنفيذ والمتابعة، وعكس النتائج والمؤشرات لحظياً في الأداء التشغيلي وفق دليل الشركة ومستهدفاتها.",
+                descEn: "Presenting solutions under IEC 61850, SCADA/ADMS, and GIS integration: map manual step, automate execution/tracking, and reflect live KPIs in Operational Performance aligned with the company manual and targets.",
+                icon: "cpu"
+            },
+            {
+                category: "cust",
+                code: "Guaranteed Standards / SLA / CSAT & FTR",
+                domainAr: "رضا العملاء والمعايير",
+                domainEn: "Customer Satisfaction & Standards",
+                titleAr: "صيغة حل رضا العملاء والمعايير: الالتزام بالمعايير المضمونة وتقليل الشكاوى",
+                titleEn: "Customer & Standards Solution Format: Guaranteed Standards & Complaint Reduction",
+                descAr: "عرض الحلول وفق المعايير المضمونة واتفاقيات مستوى الخدمة (SLA) ومؤشرات CSAT وFTR: ربط زمن الاستعادة والمعالجة بالمعايير المعتمدة، وتحسين موثوقية وكفاءة الخدمة لتحقيق رضا العملاء وتقليل الشكاوى.",
+                descEn: "Presenting solutions under Guaranteed Standards, SLAs, CSAT, and FTR: tie response and resolution times to approved standards while strengthening reliability and efficiency to achieve customer satisfaction and cut complaints.",
+                icon: "smile-plus"
+            }
+        ];
+
         const qualificationsData = [
             {
                 yearAr: "قيد الإنجاز",
                 yearEn: "In Progress",
-                degreeAr: "ماجستير العلوم في الإدارة الهندسية",
-                degreeEn: "M.Sc. in Engineering Management",
+                degreeAr: "ماجستير الإدارة الهندسية",
+                degreeEn: "M.Sc. Engineering Management",
                 instAr: "دراسات عليا متقدمة",
                 instEn: "Postgraduate Studies",
                 status: "active",
@@ -975,15 +965,15 @@
                 active: false
             },
             {
-                periodAr: "2017 إلى 2018",
-                periodEn: "2017 – 2018",
-                titleAr: "إدارة خدمات المشتركين والعمليات والصيانة والتخطيط والإنشاءات",
-                titleEn: "Management of Subscriber Services, Operations, Maintenance, Planning & Construction",
-                descAr: "إدارة وتنسيق أعمال خدمات المشتركين والعمليات والصيانة والتخطيط والإنشاءات.",
-                descEn: "Managing and coordinating subscriber services, operations, maintenance, planning, and construction.",
+                periodAr: "2017 و 2018",
+                periodEn: "2017 & 2018",
+                titleAr: "مركز المجاردة يشمل خدمات المشتركين والعمليات والصيانة والتخطيط والإنشاءات",
+                titleEn: "Al-Majaridah Center (Subscriber Services, Operations, Maintenance, Planning & Construction)",
+                descAr: "إدارة وتنسيق أعمال خدمات المشتركين والعمليات والصيانة والتخطيط والإنشاءات ضمن نطاق المركز.",
+                descEn: "Coordinating subscriber services, operations, maintenance, planning, and construction across the center.",
                 domain: "ops",
-                tagAr: "إدارة متكاملة",
-                tagEn: "Integrated Management",
+                tagAr: "مركز المجاردة",
+                tagEn: "Al-Majaridah Center",
                 active: false
             },
             {
@@ -1108,54 +1098,20 @@
             { nameAr: "Excel المتقدم وإعداد التقارير التشغيلية", nameEn: "Advanced Excel & Operational Reporting", pct: 95, tagAr: "ضبط التكاليف والمستهدفات", tagEn: "OPEX & Target Tracking" }
         ];
 
-        function stripHtmlTags(str) {
-            return String(str || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-        }
-
-        function getModalPointsData(lang) {
-            return lang === 'ar' ? [
-                {
-                    label: "المؤهلات والخبرات",
-                    text: "ماجستير الهندسة الكهربائية وماجستير الإدارة الهندسية (قيد الإنجاز)، مع تدرج منذ 2011 في الشركة السعودية للطاقة عبر أقسام العمليات، الصيانة، التخطيط والإنشاءات، المشاريع وأتمتة الشبكات، وتخطيط وتحسين الشبكات."
-                },
-                {
-                    label: "إعادة الدراسة والأتمتة",
-                    text: "إعادة دراسة الشبكات لتحسين توزيع الأحمال وخفض الفاقد والتكاليف التشغيلية، وأتمتة الأعمال وعكسها لحظياً وفق دليل الشركة ومستهدفاتها."
-                },
-                {
-                    label: "الموثوقية والكفاءة ورضا العملاء",
-                    text: "الالتزام بالمعايير المضمونة وخفض الانقطاعات والبلاغات، مع الالتزام بتحسين الموثوقية ورفع كفاءة الشبكة وتحقيق رضا العملاء وتقليل الشكاوى ورفع المستهدفات."
-                }
-            ] : [
-                {
-                    label: "Qualifications & Track Record",
-                    text: "M.Sc. Electrical Engineering and M.Sc. Engineering Management (in progress), paired with progression since 2011 at Saudi Power across Operations, Maintenance, Planning & Construction, Planning/Construction/Projects/Automation, and Grid Planning & Optimization."
-                },
-                {
-                    label: "Re-Study & Automation",
-                    text: "Re-studying electrical networks to optimize loads and cut losses/OPEX, while automating workflows and reflecting KPIs in real time aligned with the company manual and targets."
-                },
-                {
-                    label: "Reliability, Efficiency & Satisfaction",
-                    text: "Upholding Guaranteed Standards and reducing outages and reports, while improving reliability, raising grid efficiency, achieving customer satisfaction, reducing complaints, and raising targets."
-                }
-            ];
-        }
-
         function renderNominationPillars() {
             const container = document.getElementById('nomination-pillars-grid');
             container.innerHTML = nominationPillarsData.map(p => `
-                <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 hover:border-warmgold-400/35 transition-all">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <div class="flex items-baseline gap-1.5 tabular-nums">
-                            <span class="font-display text-lg sm:text-xl font-bold ${p.accent}">${p.metric}</span>
+                <div class="p-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-lg sm:text-xl font-bold ${p.accent}">${p.metric}</span>
                             <span class="text-xs font-bold text-slate-300">${currentLang === 'ar' ? p.unitAr : p.unitEn}</span>
                         </div>
-                        <div class="w-8 h-8 rounded-lg ${p.badgeBg} border flex items-center justify-center ${p.accent}">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center ${p.accent}">
                             <i data-lucide="${p.icon}" class="w-4 h-4"></i>
                         </div>
                     </div>
-                    <h3 class="text-xs sm:text-sm font-bold text-white mb-1 leading-snug">${currentLang === 'ar' ? p.titleAr : p.titleEn}</h3>
+                    <h3 class="text-xs sm:text-sm font-bold text-white mb-1">${currentLang === 'ar' ? p.titleAr : p.titleEn}</h3>
                     <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">${currentLang === 'ar' ? p.descAr : p.descEn}</p>
                 </div>
             `).join('');
@@ -1168,8 +1124,8 @@
                 <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-gridnavy-950/80 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between space-y-3">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-300 tabular-nums">${c.code}</span>
-                            <span class="font-display text-xl font-extrabold ${c.color} tabular-nums">${c.val}</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-300">${c.code}</span>
+                            <span class="text-xl font-extrabold ${c.color}">${c.val}</span>
                         </div>
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">${currentLang === 'ar' ? c.titleAr : c.titleEn}</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${currentLang === 'ar' ? c.subAr : c.subEn}</p>
@@ -1200,8 +1156,48 @@
             renderKpiCommandCards();
             initCharts();
             lucide.createIcons();
-            const label = currentLang === 'ar' ? kpiCommandData[scen].labelAr : kpiCommandData[scen].labelEn;
-            showToast(currentLang === 'ar' ? `تم تحديث الداش بورد إلى: ${label}` : `Dashboard updated to: ${label}`);
+        }
+
+        function renderBenchmarks() {
+            const container = document.getElementById('benchmarks-grid');
+            const filtered = selectedBenchFilter === 'all'
+                ? benchmarksData
+                : benchmarksData.filter(b => b.category === selectedBenchFilter);
+
+            container.innerHTML = filtered.map(b => `
+                <div class="p-5 sm:p-6 rounded-2xl bg-slate-50/90 dark:bg-gridnavy-950/70 border border-slate-200/80 dark:border-slate-800 hover:border-cyanpulse-500/40 transition-all space-y-3">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-cyanpulse-500/10 text-cyanpulse-700 dark:text-cyanpulse-300">
+                            <i data-lucide="${b.icon}" class="w-3.5 h-3.5"></i>
+                            ${currentLang === 'ar' ? b.domainAr : b.domainEn}
+                        </span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-warmgold-500/15 text-warmgold-700 dark:text-warmgold-300 border border-warmgold-500/25" dir="ltr">
+                            ${b.code}
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">
+                        ${currentLang === 'ar' ? b.titleAr : b.titleEn}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        ${currentLang === 'ar' ? b.descAr : b.descEn}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function filterBenchmarks(cat) {
+            selectedBenchFilter = cat;
+            document.querySelectorAll('.bench-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-warmgold-500', 'text-slate-950', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'dark:text-slate-400');
+            });
+            const activeBtn = document.getElementById(`bench-filter-${cat}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-warmgold-500', 'text-slate-950', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
+            }
+            renderBenchmarks();
+            lucide.createIcons();
         }
 
         function renderQualifications() {
@@ -1211,15 +1207,15 @@
                 return `
                     <div class="relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border transition-all hover:-translate-y-0.5 ${
                         isInProgress
-                        ? 'bg-gradient-to-b from-warmgold-500/12 to-transparent border-warmgold-500/45 dark:border-warmgold-400/45'
-                        : 'bg-slate-50/85 dark:bg-gridnavy-950/75 border-slate-200/80 dark:border-slate-800 hover:border-emeraldgrid-500/40'
+                        ? 'bg-gradient-to-b from-warmgold-500/10 to-transparent border-warmgold-500/40 dark:border-warmgold-400/40'
+                        : 'bg-slate-50/80 dark:bg-gridnavy-950/70 border-slate-200/80 dark:border-slate-800 hover:border-emeraldgrid-500/40'
                     }">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                                     isInProgress
-                                    ? 'bg-warmgold-500/20 text-warmgold-700 dark:text-warmgold-300'
-                                    : 'bg-emeraldgrid-500/10 text-emeraldgrid-700 dark:text-emeraldgrid-400'
+                                    ? 'bg-warmgold-500/20 text-warmgold-600 dark:text-warmgold-300'
+                                    : 'bg-emeraldgrid-500/10 text-emeraldgrid-600 dark:text-emeraldgrid-400'
                                 }">
                                     ${isInProgress ? '<span class="w-1.5 h-1.5 rounded-full bg-warmgold-500 animate-pulse"></span>' : ''}
                                     ${currentLang === 'ar' ? q.yearAr : q.yearEn}
@@ -1250,18 +1246,18 @@
                         item.active ? 'bg-warmgold-500 ring-4 ring-warmgold-500/20' : 'bg-emeraldgrid-500'
                     }"></span>
 
-                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-gridnavy-950/75 border border-slate-200/80 dark:border-slate-800 group-hover:border-warmgold-500/40 transition-all">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-gridnavy-950/70 border border-slate-200/80 dark:border-slate-800 group-hover:border-warmgold-500/40 transition-all">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-lg tabular-nums ${
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-lg ${
                                 item.active
-                                ? 'bg-warmgold-500/15 text-warmgold-700 dark:text-warmgold-300'
+                                ? 'bg-warmgold-500/15 text-warmgold-600 dark:text-warmgold-300'
                                 : 'bg-slate-200/80 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-300'
                             }">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
                                 ${currentLang === 'ar' ? item.periodAr : item.periodEn}
                             </span>
 
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emeraldgrid-500/10 text-emeraldgrid-700 dark:text-emeraldgrid-400">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emeraldgrid-500/10 text-emeraldgrid-600 dark:text-emeraldgrid-400">
                                 ${currentLang === 'ar' ? item.tagAr : item.tagEn}
                             </span>
                         </div>
@@ -1287,14 +1283,14 @@
             container.innerHTML = itemsToRender.map(item => {
                 const points = currentLang === 'ar' ? item.pointsAr : item.pointsEn;
                 return `
-                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-50/90 dark:bg-gridnavy-950/75 border border-slate-200/80 dark:border-slate-800 hover:border-warmgold-500/40 transition-all flex flex-col justify-between space-y-4">
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-50/90 dark:bg-gridnavy-950/70 border border-slate-200/80 dark:border-slate-800 hover:border-warmgold-500/40 transition-all flex flex-col justify-between space-y-4">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-warmgold-500/10 text-warmgold-700 dark:text-warmgold-300">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-warmgold-500/10 text-warmgold-600 dark:text-warmgold-400">
                                     <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
                                     ${currentLang === 'ar' ? item.badgeAr : item.badgeEn}
                                 </span>
-                                <span class="text-xs font-bold text-slate-400 dark:text-slate-500 tabular-nums">#${item.num}</span>
+                                <span class="text-xs font-bold text-slate-400 dark:text-slate-500">#${item.num}</span>
                             </div>
                             <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">
                                 ${currentLang === 'ar' ? item.titleAr : item.titleEn}
@@ -1316,10 +1312,10 @@
         function renderDigitalTools() {
             const container = document.getElementById('digital-tools-list');
             container.innerHTML = digitalToolsData.map(tool => `
-                <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-gridnavy-950/75 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-gridnavy-950/70 border border-slate-200/80 dark:border-slate-800 space-y-2">
                     <div class="flex items-center justify-between text-xs gap-2">
                         <span class="font-bold text-slate-800 dark:text-slate-200">${currentLang === 'ar' ? tool.nameAr : tool.nameEn}</span>
-                        <span class="shrink-0 font-bold text-warmgold-700 dark:text-warmgold-400">${currentLang === 'ar' ? tool.tagAr : tool.tagEn}</span>
+                        <span class="shrink-0 font-bold text-warmgold-600 dark:text-warmgold-400">${currentLang === 'ar' ? tool.tagAr : tool.tagEn}</span>
                     </div>
                     <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-gridnavy-900 overflow-hidden">
                         <div class="h-full rounded-full bg-gradient-to-r from-warmgold-500 to-emeraldgrid-400" style="width: ${tool.pct}%"></div>
@@ -1330,12 +1326,16 @@
 
         function renderModalPoints() {
             const container = document.getElementById('modal-points');
-            const pts = getModalPointsData(currentLang);
-            container.innerHTML = pts.map(p => `
-                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-gridnavy-950 border border-slate-200/80 dark:border-slate-800">
-                    <strong>${p.label}:</strong> ${p.text}
-                </div>
-            `).join('');
+            const pts = currentLang === 'ar' ? [
+                "<strong>المؤهلات والخبرات:</strong> ماجستير الهندسة الكهربائية وماجستير الإدارة الهندسية (قيد الإنجاز)، مع تدرج منذ 2011 في الشركة السعودية للطاقة عبر أقسام العمليات، الصيانة، التخطيط والإنشاءات، مركز المجاردة، المشاريع وأتمتة الشبكات، وتخطيط وتحسين الشبكات.",
+                "<strong>إعادة الدراسة والأتمتة:</strong> إعادة دراسة الشبكات لتحسين توزيع الأحمال وخفض الفاقد والتكاليف التشغيلية، وأتمتة الأعمال وعكسها لحظياً وفق دليل الشركة ومستهدفاتها.",
+                "<strong>الموثوقية والكفاءة ورضا العملاء:</strong> الالتزام بالمعايير المضمونة وخفض الانقطاعات والبلاغات، مع الالتزام بتحسين الموثوقية ورفع كفاءة الشبكة وتحقيق رضا العملاء وتقليل الشكاوى ورفع المستهدفات."
+            ] : [
+                "<strong>Qualifications & Track Record:</strong> M.Sc. Electrical Engineering and M.Sc. Engineering Management (in progress), paired with progression since 2011 at Saudi Power across Operations, Maintenance, Planning & Construction, Al-Majaridah Center, Planning/Construction/Projects/Automation, and Grid Planning & Optimization.",
+                "<strong>Re-Study & Automation:</strong> Re-studying electrical networks to optimize loads and cut losses/OPEX, while automating workflows and reflecting KPIs in real time aligned with the company manual and targets.",
+                "<strong>Reliability, Efficiency & Satisfaction:</strong> Upholding Guaranteed Standards and reducing outages and reports, while improving reliability, raising grid efficiency, achieving customer satisfaction, reducing complaints, and raising targets."
+            ];
+            container.innerHTML = pts.map(p => `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-gridnavy-950 border border-slate-200/80 dark:border-slate-800">${p}</div>`).join('');
         }
 
         function openBriefModal() {
@@ -1356,13 +1356,13 @@
             const isDark = document.documentElement.classList.contains('dark');
             const labelColor = isDark ? '#CBD5E1' : '#334155';
             const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)';
-            const fontFamily = currentLang === 'ar' ? 'IBM Plex Sans Arabic' : 'Plus Jakarta Sans';
+            const fontFamily = currentLang === 'ar' ? 'IBM Plex Sans Arabic' : 'Inter';
 
             if (domainChart) domainChart.destroy();
             const distCtx = document.getElementById('domainDistributionChart').getContext('2d');
             const distLabels = currentLang === 'ar'
-                ? ['العمليات والصيانة', 'التخطيط والإنشاءات والتحسين', 'المشاريع وأتمتة الشبكات']
-                : ['Operations & Maintenance', 'Planning, Const. & Optimization', 'Projects & Grid Automation'];
+                ? ['العمليات والصيانة ومركز المجاردة', 'التخطيط والإنشاءات والتحسين', 'المشاريع وأتمتة الشبكات']
+                : ['Operations, Maint. & Center', 'Planning, Const. & Optimization', 'Projects & Grid Automation'];
 
             domainChart = new Chart(distCtx, {
                 type: 'doughnut',
@@ -1371,7 +1371,7 @@
                     datasets: [{
                         data: [7, 6, 3],
                         backgroundColor: ['#10B981', '#F59E0B', '#0EA5E9'],
-                        borderColor: isDark ? '#0A1226' : '#FFFFFF',
+                        borderColor: isDark ? '#0B132B' : '#FFFFFF',
                         borderWidth: 3
                     }]
                 },
@@ -1475,7 +1475,7 @@
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dictionary[currentLang][key]) {
-                    if (key === 'pitch_body' || key === 'pitch_strategic_add' || key.startsWith('fw_')) {
+                    if (key === 'pitch_body' || key === 'pitch_strategic_add') {
                         el.innerHTML = dictionary[currentLang][key];
                     } else {
                         el.textContent = dictionary[currentLang][key];
@@ -1488,6 +1488,7 @@
             renderQualifications();
             renderWorkExperience();
             renderImprovements();
+            renderBenchmarks();
             renderDigitalTools();
             renderModalPoints();
             initCharts();
@@ -1535,836 +1536,18 @@
             }, 2800);
         }
 
-        function highlightActiveNav() {
-            const sections = document.querySelectorAll('main section[id]');
-            const navLinks = document.querySelectorAll('.nav-link');
-            let currentId = '';
-            sections.forEach(sec => {
-                const rect = sec.getBoundingClientRect();
-                if (rect.top <= 160 && rect.bottom >= 120) {
-                    currentId = sec.id;
-                }
-            });
-            navLinks.forEach(link => {
-                const href = link.getAttribute('href');
-                if (href === '#' + currentId) {
-                    link.classList.add('bg-white', 'dark:bg-gridnavy-700', 'text-warmgold-600', 'dark:text-warmgold-300', 'shadow-sm');
-                } else {
-                    link.classList.remove('bg-white', 'dark:bg-gridnavy-700', 'text-warmgold-600', 'dark:text-warmgold-300', 'shadow-sm');
-                }
-            });
-        }
-
-        /* =====================================================================
-           POWERPOINT (.PPTX) EXPORT ENGINE USING PptxGenJS
-           100% Full Fidelity • RTL/LTR • 16:9 • Editable Text, Tables & Charts
-           ===================================================================== */
-        async function exportDashboardToPPTX() {
-            const lang = currentLang;
-            const isAr = lang === 'ar';
-            const dict = dictionary[lang];
-
-            if (typeof window.PptxGenJS === 'undefined') {
-                showToast(dict.pptx_error);
-                return;
-            }
-
-            showToast(dict.pptx_generating);
-
-            try {
-                const pptx = new window.PptxGenJS();
-                pptx.layout = 'LAYOUT_16x9'; // 13.333 in x 7.5 in
-                pptx.rtlMode = isAr;
-                pptx.author = isAr ? "محمد أحمد حسن الشهري" : "Mohammed Ahmed Hassan Alshehri";
-                pptx.company = dict.org_short;
-                pptx.subject = dict.nav_brand;
-                pptx.title = isAr
-                    ? "داش بورد الأداء التشغيلي والترشح التنفيذي | م. محمد أحمد حسن الشهري"
-                    : "Operational Performance & Executive Candidacy Dashboard | Eng. Mohammed Alshehri";
-
-                // Visual Identity Palette (Aligned with Dashboard)
-                const C = {
-                    bgDark: "0A1226",
-                    bgNavy: "121E3D",
-                    bgLight: "F8FAFC",
-                    cardLight: "FFFFFF",
-                    cardSoft: "F1F5F9",
-                    borderLight: "CBD5E1",
-                    borderDark: "273B6B",
-                    gold: "F59E0B",
-                    goldLight: "FCD34D",
-                    emerald: "10B981",
-                    emeraldLight: "A7F3D0",
-                    cyan: "0EA5E9",
-                    cyanLight: "BAE6FD",
-                    amber: "D97706",
-                    indigo: "6366F1",
-                    inkDark: "0F172A",
-                    inkMuted: "475569",
-                    white: "FFFFFF",
-                    slate100: "F1F5F9",
-                    slate300: "CBD5E1"
-                };
-
-                const fontFace = isAr ? "IBM Plex Sans Arabic" : "Plus Jakarta Sans";
-                const alignMain = isAr ? "right" : "left";
-                const alignOpp = isAr ? "left" : "right";
-
-                // Helper: Add consistent header & footer on content slides
-                function addSlideChrome(slide, sectionTag, slideTitle, slideSubtitle, pageNum) {
-                    slide.background = { color: C.bgLight };
-
-                    // Top Accent Bar
-                    slide.addShape(pptx.ShapeType.rect, {
-                        x: 0, y: 0, w: 13.333, h: 0.08,
-                        fill: { color: C.gold }, line: { type: "none" }
-                    });
-
-                    // Header Strip
-                    slide.addShape(pptx.ShapeType.rect, {
-                        x: 0, y: 0.08, w: 13.333, h: 0.92,
-                        fill: { color: C.bgDark }, line: { type: "none" }
-                    });
-
-                    // Kicker Badge
-                    slide.addText(sectionTag, {
-                        x: isAr ? 8.3 : 0.55, y: 0.14, w: 4.48, h: 0.24,
-                        fontFace, fontSize: 9.5, bold: true, color: C.goldLight,
-                        align: alignMain, rtlMode: isAr
-                    });
-
-                    // Main Slide Title
-                    slide.addText(slideTitle, {
-                        x: isAr ? 4.2 : 0.55, y: 0.36, w: 8.58, h: 0.36,
-                        fontFace, fontSize: 16.5, bold: true, color: C.white,
-                        align: alignMain, rtlMode: isAr
-                    });
-
-                    // Subtitle
-                    if (slideSubtitle) {
-                        slide.addText(slideSubtitle, {
-                            x: isAr ? 2.5 : 0.55, y: 0.71, w: 10.28, h: 0.24,
-                            fontFace, fontSize: 9.5, color: C.slate300,
-                            align: alignMain, rtlMode: isAr
-                        });
-                    }
-
-                    // Footer Bar
-                    slide.addShape(pptx.ShapeType.line, {
-                        x: 0.55, y: 7.05, w: 12.233, h: 0,
-                        line: { color: C.borderLight, width: 1 }
-                    });
-
-                    slide.addText(stripHtmlTags(dict.footer_copy), {
-                        x: isAr ? 1.5 : 0.55, y: 7.1, w: 10.2, h: 0.28,
-                        fontFace, fontSize: 8.5, color: C.inkMuted,
-                        align: alignMain, rtlMode: isAr
-                    });
-
-                    slide.addText(`${pageNum}`, {
-                        x: isAr ? 0.55 : 11.98, y: 7.1, w: 0.8, h: 0.28,
-                        fontFace, fontSize: 9, bold: true, color: C.amber,
-                        align: alignOpp, rtlMode: isAr
-                    });
-                }
-
-                let slideCounter = 1;
-
-                // =====================================================================
-                // SLIDE 1: HERO & EXECUTIVE CANDIDACY OVERVIEW
-                // =====================================================================
-                const s1 = pptx.addSlide();
-                slideCounter = 1;
-                s1.background = { color: C.bgDark };
-
-                s1.addShape(pptx.ShapeType.rect, {
-                    x: 0, y: 0, w: 13.333, h: 0.1,
-                    fill: { color: C.gold }, line: { type: "none" }
-                });
-
-                // Target Badge
-                s1.addShape(pptx.ShapeType.roundRect, {
-                    x: isAr ? 6.4 : 0.55, y: 0.35, w: 6.38, h: 0.38,
-                    fill: { color: C.bgNavy }, line: { color: C.gold, width: 1 }
-                });
-                s1.addText(dict.hero_target_badge, {
-                    x: isAr ? 6.5 : 0.65, y: 0.38, w: 6.18, h: 0.32,
-                    fontFace, fontSize: 10.5, bold: true, color: C.goldLight,
-                    align: alignMain, rtlMode: isAr
-                });
-
-                // Candidate Name
-                s1.addText(dict.hero_name, {
-                    x: isAr ? 4.2 : 0.55, y: 0.82, w: 8.58, h: 0.62,
-                    fontFace, fontSize: 28, bold: true, color: C.white,
-                    align: alignMain, rtlMode: isAr
-                });
-
-                // Specialty
-                s1.addText(dict.hero_specialty, {
-                    x: isAr ? 4.2 : 0.55, y: 1.44, w: 8.58, h: 0.35,
-                    fontFace, fontSize: 12, bold: true, color: C.emeraldLight,
-                    align: alignMain, rtlMode: isAr
-                });
-
-                // Quick Pills
-                s1.addShape(pptx.ShapeType.roundRect, {
-                    x: isAr ? 9.75 : 0.55, y: 1.86, w: 3.03, h: 0.36,
-                    fill: { color: C.bgNavy }, line: { color: C.borderDark, width: 1 }
-                });
-                s1.addText(dict.hero_exp_pill, {
-                    x: isAr ? 9.82 : 0.62, y: 1.89, w: 2.89, h: 0.3,
-                    fontFace, fontSize: 9.5, bold: true, color: C.white,
-                    align: "center", rtlMode: isAr
-                });
-
-                s1.addShape(pptx.ShapeType.roundRect, {
-                    x: isAr ? 5.35 : 3.72, y: 1.86, w: 4.28, h: 0.36,
-                    fill: { color: C.bgNavy }, line: { color: C.borderDark, width: 1 }
-                });
-                s1.addText(dict.hero_deg_pill, {
-                    x: isAr ? 5.42 : 3.79, y: 1.89, w: 4.14, h: 0.3,
-                    fontFace, fontSize: 9.5, bold: true, color: C.white,
-                    align: "center", rtlMode: isAr
-                });
-
-                // Right / Left Contact & Links Panel
-                const panelX = isAr ? 0.55 : 9.48;
-                s1.addShape(pptx.ShapeType.roundRect, {
-                    x: panelX, y: 0.35, w: 3.3, h: 2.38,
-                    fill: { color: C.bgNavy }, line: { color: C.borderDark, width: 1 }
-                });
-                s1.addText(`${dict.contact_loc} | ${dict.org_short}`, {
-                    x: panelX + 0.15, y: 0.46, w: 3.0, h: 0.34,
-                    fontFace, fontSize: 10.5, bold: true, color: C.goldLight,
-                    align: alignMain, rtlMode: isAr
-                });
-                s1.addText({
-                    text: PHONE_DISPLAY,
-                    options: { hyperlink: { url: PHONE_LINK, tooltip: PHONE_DISPLAY } }
-                }, {
-                    x: panelX + 0.15, y: 0.85, w: 3.0, h: 0.34,
-                    fontFace: "Plus Jakarta Sans", fontSize: 10.5, bold: true, color: C.emeraldLight,
-                    align: "left", rtlMode: false
-                });
-                s1.addText({
-                    text: EMAIL_ADDR,
-                    options: { hyperlink: { url: EMAIL_LINK, tooltip: EMAIL_ADDR } }
-                }, {
-                    x: panelX + 0.15, y: 1.24, w: 3.0, h: 0.34,
-                    fontFace: "Plus Jakarta Sans", fontSize: 9.5, bold: true, color: C.cyanLight,
-                    align: "left", rtlMode: false
-                });
-                s1.addText({
-                    text: dict.hero_dashboard_btn,
-                    options: { hyperlink: { url: DASHBOARD_URL, tooltip: DASHBOARD_URL } }
-                }, {
-                    x: panelX + 0.15, y: 1.66, w: 3.0, h: 0.42,
-                    fontFace, fontSize: 10, bold: true, color: C.gold,
-                    align: alignMain, rtlMode: isAr
-                });
-                s1.addText({
-                    text: EXECUTIVE_PROFILE_URL,
-                    options: { hyperlink: { url: EXECUTIVE_PROFILE_URL, tooltip: EXECUTIVE_PROFILE_URL } }
-                }, {
-                    x: panelX + 0.15, y: 2.12, w: 3.0, h: 0.42,
-                    fontFace: "Plus Jakarta Sans", fontSize: 8.5, color: C.slate300,
-                    align: "left", rtlMode: false
-                });
-
-                // Executive Statement Card
-                s1.addShape(pptx.ShapeType.roundRect, {
-                    x: 0.55, y: 2.9, w: 12.233, h: 3.95,
-                    fill: { color: C.bgNavy }, line: { color: C.gold, width: 1.2 }
-                });
-                s1.addText(`${dict.pitch_title} — [${dict.pitch_tag}]`, {
-                    x: 0.75, y: 3.02, w: 11.833, h: 0.34,
-                    fontFace, fontSize: 12.5, bold: true, color: C.goldLight,
-                    align: alignMain, rtlMode: isAr
-                });
-                s1.addText(stripHtmlTags(dict.pitch_body), {
-                    x: 0.75, y: 3.4, w: 11.833, h: 1.85,
-                    fontFace, fontSize: 10.5, color: C.white,
-                    align: alignMain, rtlMode: isAr, valign: "top"
-                });
-                s1.addShape(pptx.ShapeType.line, {
-                    x: 0.75, y: 5.34, w: 11.833, h: 0,
-                    line: { color: C.borderDark, width: 1 }
-                });
-                s1.addText(stripHtmlTags(dict.pitch_strategic_add), {
-                    x: 0.75, y: 5.44, w: 11.833, h: 1.0,
-                    fontFace, fontSize: 10, bold: true, color: C.emeraldLight,
-                    align: alignMain, rtlMode: isAr, valign: "top"
-                });
-                s1.addText({
-                    text: `${dict.dashboard_link_label}: ${DASHBOARD_URL}`,
-                    options: { hyperlink: { url: DASHBOARD_URL, tooltip: DASHBOARD_URL } }
-                }, {
-                    x: 0.75, y: 6.46, w: 11.833, h: 0.3,
-                    fontFace, fontSize: 9.5, bold: true, color: C.goldLight,
-                    align: alignMain, rtlMode: isAr
-                });
-
-                // =====================================================================
-                // SLIDE 2: STRATEGIC FRAMEWORK & 4 NOMINATION PILLARS
-                // =====================================================================
-                slideCounter++;
-                const s2 = pptx.addSlide();
-                addSlideChrome(
-                    s2,
-                    dict.pillars_heading,
-                    isAr ? "الإطار الاستراتيجي ومرتكزات التميز للترشح" : "Strategic Framework & Core Candidacy Pillars",
-                    `${dict.hero_name} — ${dict.hero_target_badge}`,
-                    slideCounter
-                );
-
-                // 4 Strategic Framework Boxes
-                const fwItems = [
-                    { raw: dict.fw_vision, accent: C.gold },
-                    { raw: dict.fw_mission, accent: C.emerald },
-                    { raw: dict.fw_values, accent: C.cyan },
-                    { raw: dict.fw_goals, accent: C.amber }
-                ];
-                fwItems.forEach((fw, idx) => {
-                    const col = idx % 2;
-                    const row = Math.floor(idx / 2);
-                    const xPos = isAr
-                        ? (col === 0 ? 6.82 : 0.55)
-                        : (col === 0 ? 0.55 : 6.82);
-                    const yPos = 1.18 + row * 1.02;
-
-                    s2.addShape(pptx.ShapeType.roundRect, {
-                        x: xPos, y: yPos, w: 5.96, h: 0.9,
-                        fill: { color: C.cardLight }, line: { color: fw.accent, width: 1.2 }
-                    });
-                    s2.addText(stripHtmlTags(fw.raw), {
-                        x: xPos + 0.14, y: yPos + 0.08, w: 5.68, h: 0.74,
-                        fontFace, fontSize: 9.8, color: C.inkDark,
-                        align: alignMain, rtlMode: isAr, valign: "middle"
-                    });
-                });
-
-                // 4 Nomination Pillars Cards
-                nominationPillarsData.forEach((p, idx) => {
-                    const xPos = isAr
-                        ? 9.88 - idx * 3.11
-                        : 0.55 + idx * 3.11;
-                    const yPos = 3.35;
-
-                    s2.addShape(pptx.ShapeType.roundRect, {
-                        x: xPos, y: yPos, w: 2.9, h: 3.45,
-                        fill: { color: C.bgDark }, line: { color: C.borderDark, width: 1 }
-                    });
-                    s2.addText(`${p.metric}  ${isAr ? p.unitAr : p.unitEn}`, {
-                        x: xPos + 0.14, y: yPos + 0.16, w: 2.62, h: 0.42,
-                        fontFace, fontSize: 15, bold: true, color: C.goldLight,
-                        align: alignMain, rtlMode: isAr
-                    });
-                    s2.addText(isAr ? p.titleAr : p.titleEn, {
-                        x: xPos + 0.14, y: yPos + 0.65, w: 2.62, h: 0.75,
-                        fontFace, fontSize: 11, bold: true, color: C.white,
-                        align: alignMain, rtlMode: isAr, valign: "top"
-                    });
-                    s2.addText(isAr ? p.descAr : p.descEn, {
-                        x: xPos + 0.14, y: yPos + 1.48, w: 2.62, h: 1.75,
-                        fontFace, fontSize: 9.8, color: C.slate300,
-                        align: alignMain, rtlMode: isAr, valign: "top"
-                    });
-                });
-
-                // =====================================================================
-                // SLIDE 3: MISSION & VISION (SECTION 03)
-                // =====================================================================
-                slideCounter++;
-                const s3 = pptx.addSlide();
-                addSlideChrome(
-                    s3,
-                    isAr ? "03 • الرسالة والرؤية المهنية" : "03 • Professional Mission & Vision",
-                    isAr ? "الرسالة المهنية والرؤية المهنية لقسم العمليات والصيانة" : "Professional Mission & Vision for Operations & Maintenance",
-                    `${dict.mission_kicker} • ${dict.vision_kicker}`,
-                    slideCounter
-                );
-
-                // Mission Card
-                const mX = isAr ? 6.82 : 0.55;
-                s3.addShape(pptx.ShapeType.roundRect, {
-                    x: mX, y: 1.25, w: 5.96, h: 5.5,
-                    fill: { color: C.cardLight }, line: { color: C.emerald, width: 1.5 }
-                });
-                s3.addShape(pptx.ShapeType.rect, {
-                    x: mX, y: 1.25, w: 5.96, h: 0.55,
-                    fill: { color: C.emerald }, line: { type: "none" }
-                });
-                s3.addText(dict.mission_title, {
-                    x: mX + 0.18, y: 1.32, w: 5.6, h: 0.4,
-                    fontFace, fontSize: 13, bold: true, color: C.white,
-                    align: alignMain, rtlMode: isAr
-                });
-                s3.addText(dict.mission_text, {
-                    x: mX + 0.22, y: 1.98, w: 5.52, h: 4.55,
-                    fontFace, fontSize: 11, color: C.inkDark,
-                    align: alignMain, rtlMode: isAr, valign: "top"
-                });
-
-                // Vision Card
-                const vX = isAr ? 0.55 : 6.82;
-                s3.addShape(pptx.ShapeType.roundRect, {
-                    x: vX, y: 1.25, w: 5.96, h: 5.5,
-                    fill: { color: C.cardLight }, line: { color: C.gold, width: 1.5 }
-                });
-                s3.addShape(pptx.ShapeType.rect, {
-                    x: vX, y: 1.25, w: 5.96, h: 0.55,
-                    fill: { color: C.gold }, line: { type: "none" }
-                });
-                s3.addText(dict.vision_title, {
-                    x: vX + 0.18, y: 1.32, w: 5.6, h: 0.4,
-                    fontFace, fontSize: 13, bold: true, color: C.inkDark,
-                    align: alignMain, rtlMode: isAr
-                });
-                s3.addText(dict.vision_text, {
-                    x: vX + 0.22, y: 1.98, w: 5.52, h: 4.55,
-                    fontFace, fontSize: 11, color: C.inkDark,
-                    align: alignMain, rtlMode: isAr, valign: "top"
-                });
-
-                // =====================================================================
-                // SLIDE 4: ACADEMIC QUALIFICATIONS (SECTION 01 - ALL 5)
-                // =====================================================================
-                slideCounter++;
-                const s4 = pptx.addSlide();
-                addSlideChrome(
-                    s4,
-                    dict.sec1_kicker,
-                    dict.sec1_title,
-                    dict.sec1_badge,
-                    slideCounter
-                );
-
-                const qualTableRows = [
-                    [
-                        { text: isAr ? "الحالة / السنة" : "Year / Status", options: { fill: { color: C.bgDark }, color: C.goldLight, bold: true, align: "center" } },
-                        { text: isAr ? "المؤهل العلمي" : "Qualification", options: { fill: { color: C.bgDark }, color: C.white, bold: true, align: alignMain } },
-                        { text: isAr ? "الجهة المانحة / الفئة" : "Institution / Category", options: { fill: { color: C.bgDark }, color: C.emeraldLight, bold: true, align: alignMain } }
-                    ]
-                ];
-
-                qualificationsData.forEach(q => {
-                    const isActive = q.status === "active";
-                    qualTableRows.push([
-                        {
-                            text: isAr ? q.yearAr : q.yearEn,
-                            options: {
-                                fill: { color: isActive ? "FEF3C7" : C.cardSoft },
-                                color: isActive ? C.amber : C.inkDark,
-                                bold: true,
-                                align: "center"
-                            }
-                        },
-                        {
-                            text: isAr ? q.degreeAr : q.degreeEn,
-                            options: {
-                                fill: { color: isActive ? "FFFBEB" : C.cardLight },
-                                color: C.inkDark,
-                                bold: true,
-                                align: alignMain
-                            }
-                        },
-                        {
-                            text: isAr ? q.instAr : q.instEn,
-                            options: {
-                                fill: { color: isActive ? "FFFBEB" : C.cardLight },
-                                color: C.inkMuted,
-                                align: alignMain
-                            }
-                        }
-                    ]);
-                });
-
-                const tableColsOrdered = isAr ? [...qualTableRows[0]].reverse() : qualTableRows[0];
-                const orderedQualRows = [
-                    tableColsOrdered,
-                    ...qualTableRows.slice(1).map(r => isAr ? [...r].reverse() : r)
-                ];
-
-                s4.addTable(orderedQualRows, {
-                    x: 0.55, y: 1.25, w: 12.233, h: 5.45,
-                    fontFace, fontSize: 11,
-                    border: { pt: 1, color: C.borderLight },
-                    colW: isAr ? [7.133, 3.3, 1.8] : [1.8, 3.3, 7.133],
-                    rtlMode: isAr
-                });
-
-                // =====================================================================
-                // SLIDE 5: WORK EXPERIENCE TIMELINE PART 1 (2025 - 2019)
-                // =====================================================================
-                slideCounter++;
-                const s5 = pptx.addSlide();
-                addSlideChrome(
-                    s5,
-                    dict.sec5_kicker,
-                    `${dict.sec5_title} (2025 – 2019)`,
-                    dict.sec5_sub,
-                    slideCounter
-                );
-
-                const expPart1 = workExperienceData.slice(0, 3);
-                expPart1.forEach((w, idx) => {
-                    const yPos = 1.22 + idx * 1.88;
-                    s5.addShape(pptx.ShapeType.roundRect, {
-                        x: 0.55, y: yPos, w: 12.233, h: 1.68,
-                        fill: { color: C.cardLight }, line: { color: w.active ? C.gold : C.emerald, width: 1.3 }
-                    });
-                    s5.addText(`${isAr ? w.periodAr : w.periodEn}   |   ${isAr ? w.tagAr : w.tagEn}`, {
-                        x: 0.78, y: yPos + 0.1, w: 11.77, h: 0.3,
-                        fontFace, fontSize: 10, bold: true, color: w.active ? C.amber : C.emerald,
-                        align: alignMain, rtlMode: isAr
-                    });
-                    s5.addText(isAr ? w.titleAr : w.titleEn, {
-                        x: 0.78, y: yPos + 0.42, w: 11.77, h: 0.38,
-                        fontFace, fontSize: 13, bold: true, color: C.inkDark,
-                        align: alignMain, rtlMode: isAr
-                    });
-                    s5.addText(isAr ? w.descAr : w.descEn, {
-                        x: 0.78, y: yPos + 0.84, w: 11.77, h: 0.72,
-                        fontFace, fontSize: 10.5, color: C.inkMuted,
-                        align: alignMain, rtlMode: isAr, valign: "top"
-                    });
-                });
-
-                // =====================================================================
-                // SLIDE 6: WORK EXPERIENCE TIMELINE PART 2 (2018 - 2011)
-                // =====================================================================
-                slideCounter++;
-                const s6 = pptx.addSlide();
-                addSlideChrome(
-                    s6,
-                    dict.sec5_kicker,
-                    `${dict.sec5_title} (2018 – 2011)`,
-                    dict.sec5_sub,
-                    slideCounter
-                );
-
-                const expPart2 = workExperienceData.slice(3);
-                expPart2.forEach((w, idx) => {
-                    const yPos = 1.18 + idx * 1.44;
-                    s6.addShape(pptx.ShapeType.roundRect, {
-                        x: 0.55, y: yPos, w: 12.233, h: 1.3,
-                        fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1.2 }
-                    });
-                    s6.addText(`${isAr ? w.periodAr : w.periodEn}   |   ${isAr ? w.tagAr : w.tagEn}`, {
-                        x: 0.78, y: yPos + 0.08, w: 11.77, h: 0.28,
-                        fontFace, fontSize: 9.8, bold: true, color: C.emerald,
-                        align: alignMain, rtlMode: isAr
-                    });
-                    s6.addText(isAr ? w.titleAr : w.titleEn, {
-                        x: 0.78, y: yPos + 0.36, w: 11.77, h: 0.36,
-                        fontFace, fontSize: 12, bold: true, color: C.inkDark,
-                        align: alignMain, rtlMode: isAr
-                    });
-                    s6.addText(isAr ? w.descAr : w.descEn, {
-                        x: 0.78, y: yPos + 0.74, w: 11.77, h: 0.48,
-                        fontFace, fontSize: 10, color: C.inkMuted,
-                        align: alignMain, rtlMode: isAr, valign: "top"
-                    });
-                });
-
-                // =====================================================================
-                // SLIDE 7: OPERATIONAL KPI SCENARIOS (ALL 3: BASELINE, DAY 30, DAY 90)
-                // =====================================================================
-                slideCounter++;
-                const s7 = pptx.addSlide();
-                addSlideChrome(
-                    s7,
-                    dict.cmd_kicker,
-                    `${dict.cmd_title} — ${isAr ? "جميع المراحل والسيناريوهات" : "All Scenarios & Phases"}`,
-                    dict.cmd_sub,
-                    slideCounter
-                );
-
-                const scenKeys = ["baseline", "day30", "day90"];
-                scenKeys.forEach((sKey, sIdx) => {
-                    const sc = kpiCommandData[sKey];
-                    const yRow = 1.18 + sIdx * 1.92;
-                    const isCurrent = currentScenario === sKey;
-
-                    s7.addShape(pptx.ShapeType.roundRect, {
-                        x: 0.55, y: yRow, w: 12.233, h: 1.76,
-                        fill: { color: isCurrent ? "FFFBEB" : C.cardLight },
-                        line: { color: isCurrent ? C.gold : C.borderLight, width: isCurrent ? 1.5 : 1 }
-                    });
-
-                    s7.addText(`${isAr ? sc.labelAr : sc.labelEn}${isCurrent ? (isAr ? " (المحدد حالياً)" : " (Active)") : ""}`, {
-                        x: isAr ? 9.2 : 0.72, y: yRow + 0.08, w: 3.4, h: 0.3,
-                        fontFace, fontSize: 11, bold: true, color: isCurrent ? C.amber : C.bgDark,
-                        align: alignMain, rtlMode: isAr
-                    });
-
-                    sc.cards.forEach((c, cIdx) => {
-                        const cardX = isAr
-                            ? 9.82 - cIdx * 2.98
-                            : 0.72 + cIdx * 2.98;
-                        const cardY = yRow + 0.42;
-
-                        s7.addShape(pptx.ShapeType.roundRect, {
-                            x: cardX, y: cardY, w: 2.86, h: 1.24,
-                            fill: { color: C.cardSoft }, line: { color: C.borderLight, width: 0.8 }
-                        });
-                        s7.addText(`${c.code}   |   ${c.val}`, {
-                            x: cardX + 0.1, y: cardY + 0.06, w: 2.66, h: 0.3,
-                            fontFace, fontSize: 11, bold: true, color: C.inkDark,
-                            align: alignMain, rtlMode: isAr
-                        });
-                        s7.addText(isAr ? c.titleAr : c.titleEn, {
-                            x: cardX + 0.1, y: cardY + 0.36, w: 2.66, h: 0.36,
-                            fontFace, fontSize: 9.5, bold: true, color: C.bgNavy,
-                            align: alignMain, rtlMode: isAr
-                        });
-                        s7.addText(isAr ? c.subAr : c.subEn, {
-                            x: cardX + 0.1, y: cardY + 0.72, w: 2.66, h: 0.46,
-                            fontFace, fontSize: 8.5, color: C.inkMuted,
-                            align: alignMain, rtlMode: isAr, valign: "top"
-                        });
-                    });
-                });
-
-                // =====================================================================
-                // SLIDES 8 & 9: PROPOSED IMPROVEMENT PLANS (ALL 4 PILLARS + ALL BULLETS)
-                // =====================================================================
-                for (let pIdx = 0; pIdx < 4; pIdx += 2) {
-                    slideCounter++;
-                    const sImp = pptx.addSlide();
-                    addSlideChrome(
-                        sImp,
-                        dict.sec3_kicker,
-                        dict.sec3_title,
-                        dict.sec3_sub,
-                        slideCounter
-                    );
-
-                    [pIdx, pIdx + 1].forEach((itemIdx, slot) => {
-                        const imp = improvementsData[itemIdx];
-                        if (!imp) return;
-                        const xPos = isAr ? (slot === 0 ? 6.82 : 0.55) : (slot === 0 ? 0.55 : 6.82);
-                        const yPos = 1.22;
-
-                        sImp.addShape(pptx.ShapeType.roundRect, {
-                            x: xPos, y: yPos, w: 5.96, h: 5.6,
-                            fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1.2 }
-                        });
-                        sImp.addShape(pptx.ShapeType.rect, {
-                            x: xPos, y: yPos, w: 5.96, h: 0.46,
-                            fill: { color: C.bgDark }, line: { type: "none" }
-                        });
-                        sImp.addText(`#${imp.num}  •  ${isAr ? imp.badgeAr : imp.badgeEn}`, {
-                            x: xPos + 0.16, y: yPos + 0.08, w: 5.64, h: 0.3,
-                            fontFace, fontSize: 10.5, bold: true, color: C.goldLight,
-                            align: alignMain, rtlMode: isAr
-                        });
-                        sImp.addText(isAr ? imp.titleAr : imp.titleEn, {
-                            x: xPos + 0.18, y: yPos + 0.56, w: 5.6, h: 0.75,
-                            fontFace, fontSize: 12, bold: true, color: C.inkDark,
-                            align: alignMain, rtlMode: isAr, valign: "top"
-                        });
-
-                        const pts = isAr ? imp.pointsAr : imp.pointsEn;
-                        const bulletText = pts.map(pt => `• ${pt}`).join("\n\n");
-                        sImp.addText(bulletText, {
-                            x: xPos + 0.2, y: yPos + 1.4, w: 5.56, h: 4.05,
-                            fontFace, fontSize: 10.3, color: C.inkMuted,
-                            align: alignMain, rtlMode: isAr, valign: "top"
-                        });
-                    });
-                }
-
-                // =====================================================================
-                // SLIDE 10: EDITABLE CHARTS (EXPERIENCE DISTRIBUTION + KPI IMPACT)
-                // =====================================================================
-                slideCounter++;
-                const sCharts = pptx.addSlide();
-                addSlideChrome(
-                    sCharts,
-                    `${dict.chart_dist_kicker} • ${dict.sec6_kicker}`,
-                    isAr ? "توزيع سنوات الخبرة ومؤشرات التحسن المستهدفة (رسوم قابلة للتعديل)" : "Experience Distribution & Target KPIs (Editable PowerPoint Charts)",
-                    `${dict.chart_dist_sub} | ${isAr ? kpiCommandData[currentScenario].chartTitleAr : kpiCommandData[currentScenario].chartTitleEn}`,
-                    slideCounter
-                );
-
-                const distChartLabels = isAr
-                    ? ['العمليات والصيانة', 'التخطيط والإنشاءات والتحسين', 'المشاريع وأتمتة الشبكات']
-                    : ['Operations & Maintenance', 'Planning, Const. & Optimization', 'Projects & Grid Automation'];
-
-                const doughnutChartData = [{
-                    name: isAr ? "سنوات الخبرة" : "Years",
-                    labels: distChartLabels,
-                    values: [7, 6, 3]
-                }];
-
-                const dChartX = isAr ? 7.75 : 0.55;
-                sCharts.addShape(pptx.ShapeType.roundRect, {
-                    x: dChartX, y: 1.22, w: 5.03, h: 5.58,
-                    fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1 }
-                });
-                sCharts.addText(dict.chart_dist_title, {
-                    x: dChartX + 0.15, y: 1.32, w: 4.73, h: 0.36,
-                    fontFace, fontSize: 11.5, bold: true, color: C.inkDark,
-                    align: alignMain, rtlMode: isAr
-                });
-                sCharts.addChart(pptx.ChartType.doughnut, doughnutChartData, {
-                    x: dChartX + 0.2, y: 1.78, w: 4.63, h: 4.2,
-                    holeSize: 55,
-                    showLegend: true,
-                    legendPos: "b",
-                    showTitle: false
-                });
-                sCharts.addText(
-                    isAr
-                        ? "العمليات والصيانة: 7 سنوات (44%) • التخطيط والإنشاءات والتحسين: 6 سنوات (37%) • المشاريع وأتمتة الشبكات: 3 سنوات (19%)"
-                        : "Operations & Maintenance: 7 yrs (44%) • Planning, Const. & Opt.: 6 yrs (37%) • Projects & Automation: 3 yrs (19%)",
-                    {
-                        x: dChartX + 0.15, y: 6.08, w: 4.73, h: 0.62,
-                        fontFace, fontSize: 8.8, color: C.inkMuted,
-                        align: alignMain, rtlMode: isAr
-                    }
-                );
-
-                const kpiChartLabels = isAr
-                    ? ['الموثوقية والكفاءة ورضا العملاء (%)', 'الأتمتة والمعايير (%)', 'خفض الفاقد والتكاليف (%)', 'خفض الانقطاعات والبلاغات (%)']
-                    : ['Reliability, Efficiency & Satisfaction (%)', 'Automation & Standards (%)', 'Loss & OPEX Cut (%)', 'Outages & Reports Cut (%)'];
-
-                const barChartData = [{
-                    name: isAr ? kpiCommandData[currentScenario].labelAr : kpiCommandData[currentScenario].labelEn,
-                    labels: kpiChartLabels,
-                    values: kpiCommandData[currentScenario].chartValues
-                }];
-
-                const bChartX = isAr ? 0.55 : 5.82;
-                sCharts.addShape(pptx.ShapeType.roundRect, {
-                    x: bChartX, y: 1.22, w: 6.96, h: 5.58,
-                    fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1 }
-                });
-                sCharts.addText(isAr ? kpiCommandData[currentScenario].chartTitleAr : kpiCommandData[currentScenario].chartTitleEn, {
-                    x: bChartX + 0.18, y: 1.32, w: 6.6, h: 0.36,
-                    fontFace, fontSize: 11.5, bold: true, color: C.inkDark,
-                    align: alignMain, rtlMode: isAr
-                });
-                sCharts.addChart(pptx.ChartType.bar, barChartData, {
-                    x: bChartX + 0.25, y: 1.82, w: 6.46, h: 4.35,
-                    barDir: "col",
-                    showLegend: true,
-                    legendPos: "b",
-                    valAxisMaxVal: 110,
-                    showTitle: false
-                });
-                sCharts.addText(dict.sec6_chart_sub, {
-                    x: bChartX + 0.18, y: 6.24, w: 6.6, h: 0.48,
-                    fontFace, fontSize: 8.5, color: C.inkMuted,
-                    align: alignMain, rtlMode: isAr
-                });
-
-                // =====================================================================
-                // SLIDE 11: DIGITAL CAPABILITIES, LANGUAGES & COMMITTEE BRIEF
-                // =====================================================================
-                slideCounter++;
-                const s11 = pptx.addSlide();
-                addSlideChrome(
-                    s11,
-                    dict.sec6_num_kicker,
-                    `${dict.tools_heading} & ${dict.modal_title}`,
-                    `${dict.dashboard_card_title} — ${DASHBOARD_URL}`,
-                    slideCounter
-                );
-
-                // Dashboard Link Banner
-                s11.addShape(pptx.ShapeType.roundRect, {
-                    x: 0.55, y: 1.15, w: 12.233, h: 0.85,
-                    fill: { color: C.bgDark }, line: { color: C.gold, width: 1.2 }
-                });
-                s11.addText(dict.dashboard_card_desc, {
-                    x: isAr ? 3.4 : 0.72, y: 1.22, w: 9.2, h: 0.7,
-                    fontFace, fontSize: 9.5, color: C.white,
-                    align: alignMain, rtlMode: isAr, valign: "middle"
-                });
-                s11.addText({
-                    text: dict.dashboard_visit_btn,
-                    options: { hyperlink: { url: DASHBOARD_URL, tooltip: DASHBOARD_URL } }
-                }, {
-                    x: isAr ? 0.72 : 10.1, y: 1.35, w: 2.5, h: 0.42,
-                    fontFace, fontSize: 10, bold: true, color: C.goldLight,
-                    align: "center", rtlMode: isAr
-                });
-
-                // Digital Tools (6 items)
-                const toolsX = isAr ? 5.35 : 0.55;
-                digitalToolsData.forEach((tool, idx) => {
-                    const col = idx % 2;
-                    const row = Math.floor(idx / 2);
-                    const tx = isAr
-                        ? (col === 0 ? 9.12 : 5.35)
-                        : (col === 0 ? 0.55 : 4.22);
-                    const ty = 2.15 + row * 1.56;
-
-                    s11.addShape(pptx.ShapeType.roundRect, {
-                        x: tx, y: ty, w: 3.66, h: 1.42,
-                        fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1 }
-                    });
-                    s11.addText(`${tool.pct}%   •   ${isAr ? tool.tagAr : tool.tagEn}`, {
-                        x: tx + 0.14, y: ty + 0.1, w: 3.38, h: 0.3,
-                        fontFace, fontSize: 10, bold: true, color: C.amber,
-                        align: alignMain, rtlMode: isAr
-                    });
-                    s11.addText(isAr ? tool.nameAr : tool.nameEn, {
-                        x: tx + 0.14, y: ty + 0.44, w: 3.38, h: 0.85,
-                        fontFace, fontSize: 10.2, bold: true, color: C.inkDark,
-                        align: alignMain, rtlMode: isAr, valign: "top"
-                    });
-                });
-
-                // Languages & Committee Brief Side Panel
-                const sideX = isAr ? 0.55 : 8.05;
-                s11.addShape(pptx.ShapeType.roundRect, {
-                    x: sideX, y: 2.15, w: 4.73, h: 4.65,
-                    fill: { color: C.cardSoft }, line: { color: C.emerald, width: 1.2 }
-                });
-                s11.addText(dict.lang_heading, {
-                    x: sideX + 0.16, y: 2.25, w: 4.41, h: 0.32,
-                    fontFace, fontSize: 10.5, bold: true, color: C.inkDark,
-                    align: alignMain, rtlMode: isAr
-                });
-                s11.addText(`${dict.lang_ar_name}: ${dict.lang_ar_desc} (100%)\n${dict.lang_en_name}: ${dict.lang_en_desc} (C1)`, {
-                    x: sideX + 0.16, y: 2.58, w: 4.41, h: 0.62,
-                    fontFace, fontSize: 9.5, bold: true, color: C.emerald,
-                    align: alignMain, rtlMode: isAr
-                });
-
-                s11.addText(dict.modal_title, {
-                    x: sideX + 0.16, y: 3.26, w: 4.41, h: 0.32,
-                    fontFace, fontSize: 10.5, bold: true, color: C.inkDark,
-                    align: alignMain, rtlMode: isAr
-                });
-
-                const briefPts = getModalPointsData(lang).map(b => `• ${b.label}: ${b.text}`).join("\n");
-                s11.addText(briefPts, {
-                    x: sideX + 0.16, y: 3.6, w: 4.41, h: 3.12,
-                    fontFace, fontSize: 8.8, color: C.inkMuted,
-                    align: alignMain, rtlMode: isAr, valign: "top"
-                });
-
-                const safeLang = isAr ? "AR" : "EN";
-                const fileName = `Executive_Candidacy_OM_Dashboard_${safeLang}.pptx`;
-                await pptx.writeFile({ fileName });
-
-                showToast(dict.pptx_success);
-            } catch (err) {
-                console.error("PPTX Export Error:", err);
-                showToast(dict.pptx_error);
-            }
-        }
-
-        window.addEventListener('scroll', highlightActiveNav, { passive: true });
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeBriefModal();
-        });
-
-        highlightActiveNav();
         window.addEventListener('DOMContentLoaded', () => {
-            renderNominationPillars()
+            renderNominationPillars();
+            renderKpiCommandCards();
+            renderQualifications();
+            renderWorkExperience();
+            renderImprovements();
+            renderBenchmarks();
+            renderDigitalTools();
+            renderModalPoints();
+            initCharts();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
