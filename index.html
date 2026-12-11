@@ -10,6 +10,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- PptxGenJS for PowerPoint (.pptx) Export -->
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
     <!-- Google Fonts: Readex Pro, IBM Plex Sans Arabic & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,6 +151,11 @@
                         <span data-i18n="btn_brief">ملخص اللجنة</span>
                     </button>
 
+                    <button onclick="exportDashboardToPPTX()" id="btn-export-pptx" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-cyanpulse-500/15 hover:bg-cyanpulse-500/25 text-cyanpulse-700 dark:text-cyanpulse-300 border border-cyanpulse-500/35 transition-all cursor-pointer" title="تصدير عرض PowerPoint بصيغة PPTX">
+                        <i data-lucide="file-sliders" class="w-4 h-4"></i>
+                        <span class="hidden md:inline" data-i18n="btn_pptx">تصدير PPTX</span>
+                    </button>
+
                     <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-gridnavy-800 dark:hover:bg-gridnavy-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">
                         <i data-lucide="globe" class="w-4 h-4 text-warmgold-500"></i>
                         <span id="lang-btn-text">EN</span>
@@ -173,6 +180,7 @@
                 <a href="#sec-vision" class="shrink-0 px-3 py-1 rounded-lg bg-slate-100 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-200" data-i18n="nav_vision">الرسالة والرؤية</a>
                 <a href="#sec-improvements" class="shrink-0 px-3 py-1 rounded-lg bg-slate-100 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-200" data-i18n="nav_imp">الداش بورد والتحسين</a>
                 <a href="#sec-skills" class="shrink-0 px-3 py-1 rounded-lg bg-slate-100 dark:bg-gridnavy-800 text-slate-700 dark:text-slate-200" data-i18n="nav_skills">القدرات واللغات</a>
+                <button onclick="exportDashboardToPPTX()" class="shrink-0 px-3 py-1 rounded-lg bg-cyanpulse-500/15 text-cyanpulse-700 dark:text-cyanpulse-300 border border-cyanpulse-500/30" data-i18n="btn_pptx">تصدير PPTX</button>
             </div>
         </div>
     </header>
@@ -275,6 +283,14 @@
                             </span>
                             <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-950 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
                         </a>
+
+                        <button onclick="exportDashboardToPPTX()" class="flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-xl bg-cyanpulse-500/20 hover:bg-cyanpulse-500/30 border border-cyanpulse-400/45 text-cyanpulse-200 text-xs sm:text-sm font-bold transition-all cursor-pointer no-print">
+                            <span class="flex items-center gap-2 truncate">
+                                <i data-lucide="download" class="w-4 h-4 text-cyanpulse-300 shrink-0"></i>
+                                <span class="truncate" data-i18n="hero_pptx_btn">تحميل عرض PowerPoint (PPTX)</span>
+                            </span>
+                            <i data-lucide="presentation" class="w-3.5 h-3.5 text-cyanpulse-300 shrink-0"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -589,6 +605,13 @@
         let domainChart = null;
         let kpiChart = null;
 
+        const DASHBOARD_URL = "https://mohammedalshehri007.github.io/Magarda/";
+        const EXECUTIVE_PROFILE_URL = "https://mohammedalshehri007.github.io/executive-profile/";
+        const PHONE_DISPLAY = "+966 55 369 6605";
+        const PHONE_LINK = "tel:+966553696605";
+        const EMAIL_ADDR = "mohammed.a.alshehri@hotmail.com";
+        const EMAIL_LINK = "mailto:mohammed.a.alshehri@hotmail.com";
+
         const dictionary = {
             ar: {
                 nav_brand: "داش بورد الأداء التشغيلي والترشح التنفيذي | العمليات والصيانة",
@@ -601,6 +624,8 @@
                 nav_imp: "الداش بورد والتحسين",
                 nav_skills: "القدرات واللغات",
                 btn_brief: "ملخص اللجنة",
+                btn_pptx: "تصدير PPTX",
+                hero_pptx_btn: "تحميل عرض PowerPoint (PPTX)",
                 btn_print: "طباعة / PDF",
                 hero_target_badge: "مرشح قسم العمليات والصيانة | Operations & Maintenance Section Candidate",
                 hero_name: "محمد أحمد حسن الشهري",
@@ -671,7 +696,10 @@
                 footer_copy: "© 2026 محمد أحمد حسن الشهري — داش بورد الأداء التشغيلي وملف الترشح التنفيذي لقسم العمليات والصيانة (محدّث 2026-12-05)",
                 footer_domain: "أنظمة القوى الكهربائية • العمليات والصيانة • المملكة العربية السعودية",
                 copied_phone: "تم نسخ رقم الجوال بنجاح!",
-                copied_email: "تم نسخ البريد الإلكتروني بنجاح!"
+                copied_email: "تم نسخ البريد الإلكتروني بنجاح!",
+                pptx_generating: "جاري توليد عرض PowerPoint (PPTX) بكامل بيانات الداش بورد...",
+                pptx_success: "تم تحميل ملف PowerPoint (PPTX) بنجاح!",
+                pptx_error: "تعذر توليد ملف PPTX. تأكد من تحميل مكتبة PptxGenJS."
             },
             en: {
                 nav_brand: "Operational Performance & Executive Candidacy Dashboard | O&M",
@@ -684,6 +712,8 @@
                 nav_imp: "Dashboard & Plans",
                 nav_skills: "Digital & Languages",
                 btn_brief: "Committee Brief",
+                btn_pptx: "Export PPTX",
+                hero_pptx_btn: "Download PowerPoint Deck (PPTX)",
                 btn_print: "Print / PDF",
                 hero_target_badge: "Operations & Maintenance Section Candidate | مرشح قسم العمليات والصيانة",
                 hero_name: "Mohammed Ahmed Hassan Alshehri",
@@ -754,7 +784,10 @@
                 footer_copy: "© 2026 Mohammed Ahmed Hassan Alshehri — Operational Performance & Executive Candidacy Dashboard for Operations & Maintenance (Updated 2026-12-05)",
                 footer_domain: "Power Systems • Operations & Maintenance • Saudi Arabia",
                 copied_phone: "Phone number copied to clipboard!",
-                copied_email: "Email address copied to clipboard!"
+                copied_email: "Email address copied to clipboard!",
+                pptx_generating: "Generating PowerPoint (PPTX) deck with 100% of dashboard data...",
+                pptx_success: "PowerPoint (PPTX) presentation downloaded successfully!",
+                pptx_error: "Unable to generate PPTX. Please verify PptxGenJS is loaded."
             }
         };
 
@@ -1075,6 +1108,40 @@
             { nameAr: "Excel المتقدم وإعداد التقارير التشغيلية", nameEn: "Advanced Excel & Operational Reporting", pct: 95, tagAr: "ضبط التكاليف والمستهدفات", tagEn: "OPEX & Target Tracking" }
         ];
 
+        function stripHtmlTags(str) {
+            return String(str || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+        }
+
+        function getModalPointsData(lang) {
+            return lang === 'ar' ? [
+                {
+                    label: "المؤهلات والخبرات",
+                    text: "ماجستير الهندسة الكهربائية وماجستير الإدارة الهندسية (قيد الإنجاز)، مع تدرج منذ 2011 في الشركة السعودية للطاقة عبر أقسام العمليات، الصيانة، التخطيط والإنشاءات، المشاريع وأتمتة الشبكات، وتخطيط وتحسين الشبكات."
+                },
+                {
+                    label: "إعادة الدراسة والأتمتة",
+                    text: "إعادة دراسة الشبكات لتحسين توزيع الأحمال وخفض الفاقد والتكاليف التشغيلية، وأتمتة الأعمال وعكسها لحظياً وفق دليل الشركة ومستهدفاتها."
+                },
+                {
+                    label: "الموثوقية والكفاءة ورضا العملاء",
+                    text: "الالتزام بالمعايير المضمونة وخفض الانقطاعات والبلاغات، مع الالتزام بتحسين الموثوقية ورفع كفاءة الشبكة وتحقيق رضا العملاء وتقليل الشكاوى ورفع المستهدفات."
+                }
+            ] : [
+                {
+                    label: "Qualifications & Track Record",
+                    text: "M.Sc. Electrical Engineering and M.Sc. Engineering Management (in progress), paired with progression since 2011 at Saudi Power across Operations, Maintenance, Planning & Construction, Planning/Construction/Projects/Automation, and Grid Planning & Optimization."
+                },
+                {
+                    label: "Re-Study & Automation",
+                    text: "Re-studying electrical networks to optimize loads and cut losses/OPEX, while automating workflows and reflecting KPIs in real time aligned with the company manual and targets."
+                },
+                {
+                    label: "Reliability, Efficiency & Satisfaction",
+                    text: "Upholding Guaranteed Standards and reducing outages and reports, while improving reliability, raising grid efficiency, achieving customer satisfaction, reducing complaints, and raising targets."
+                }
+            ];
+        }
+
         function renderNominationPillars() {
             const container = document.getElementById('nomination-pillars-grid');
             container.innerHTML = nominationPillarsData.map(p => `
@@ -1263,16 +1330,12 @@
 
         function renderModalPoints() {
             const container = document.getElementById('modal-points');
-            const pts = currentLang === 'ar' ? [
-                "<strong>المؤهلات والخبرات:</strong> ماجستير الهندسة الكهربائية وماجستير الإدارة الهندسية (قيد الإنجاز)، مع تدرج منذ 2011 في الشركة السعودية للطاقة عبر أقسام العمليات، الصيانة، التخطيط والإنشاءات، مركز المجاردة، المشاريع وأتمتة الشبكات، وتخطيط وتحسين الشبكات.",
-                "<strong>إعادة الدراسة والأتمتة:</strong> إعادة دراسة الشبكات لتحسين توزيع الأحمال وخفض الفاقد والتكاليف التشغيلية، وأتمتة الأعمال وعكسها لحظياً وفق دليل الشركة ومستهدفاتها.",
-                "<strong>الموثوقية والكفاءة ورضا العملاء:</strong> الالتزام بالمعايير المضمونة وخفض الانقطاعات والبلاغات، مع الالتزام بتحسين الموثوقية ورفع كفاءة الشبكة وتحقيق رضا العملاء وتقليل الشكاوى ورفع المستهدفات."
-            ] : [
-                "<strong>Qualifications & Track Record:</strong> M.Sc. Electrical Engineering and M.Sc. Engineering Management (in progress), paired with progression since 2011 at Saudi Power across Operations, Maintenance, Planning & Construction, Al-Majaridah Center, Planning/Construction/Projects/Automation, and Grid Planning & Optimization.",
-                "<strong>Re-Study & Automation:</strong> Re-studying electrical networks to optimize loads and cut losses/OPEX, while automating workflows and reflecting KPIs in real time aligned with the company manual and targets.",
-                "<strong>Reliability, Efficiency & Satisfaction:</strong> Upholding Guaranteed Standards and reducing outages and reports, while improving reliability, raising grid efficiency, achieving customer satisfaction, reducing complaints, and raising targets."
-            ];
-            container.innerHTML = pts.map(p => `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-gridnavy-950 border border-slate-200/80 dark:border-slate-800">${p}</div>`).join('');
+            const pts = getModalPointsData(currentLang);
+            container.innerHTML = pts.map(p => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-gridnavy-950 border border-slate-200/80 dark:border-slate-800">
+                    <strong>${p.label}:</strong> ${p.text}
+                </div>
+            `).join('');
         }
 
         function openBriefModal() {
@@ -1298,8 +1361,8 @@
             if (domainChart) domainChart.destroy();
             const distCtx = document.getElementById('domainDistributionChart').getContext('2d');
             const distLabels = currentLang === 'ar'
-                ? ['العمليات والصيانة ومركز المجاردة', 'التخطيط والإنشاءات والتحسين', 'المشاريع وأتمتة الشبكات']
-                : ['Operations, Maint. & Center', 'Planning, Const. & Optimization', 'Projects & Grid Automation'];
+                ? ['العمليات والصيانة', 'التخطيط والإنشاءات والتحسين', 'المشاريع وأتمتة الشبكات']
+                : ['Operations & Maintenance', 'Planning, Const. & Optimization', 'Projects & Grid Automation'];
 
             domainChart = new Chart(distCtx, {
                 type: 'doughnut',
@@ -1492,6 +1555,811 @@
             });
         }
 
+        /* =====================================================================
+           POWERPOINT (.PPTX) EXPORT ENGINE USING PptxGenJS
+           100% Full Fidelity • RTL/LTR • 16:9 • Editable Text, Tables & Charts
+           ===================================================================== */
+        async function exportDashboardToPPTX() {
+            const lang = currentLang;
+            const isAr = lang === 'ar';
+            const dict = dictionary[lang];
+
+            if (typeof window.PptxGenJS === 'undefined') {
+                showToast(dict.pptx_error);
+                return;
+            }
+
+            showToast(dict.pptx_generating);
+
+            try {
+                const pptx = new window.PptxGenJS();
+                pptx.layout = 'LAYOUT_16x9'; // 13.333 in x 7.5 in
+                pptx.rtlMode = isAr;
+                pptx.author = isAr ? "محمد أحمد حسن الشهري" : "Mohammed Ahmed Hassan Alshehri";
+                pptx.company = dict.org_short;
+                pptx.subject = dict.nav_brand;
+                pptx.title = isAr
+                    ? "داش بورد الأداء التشغيلي والترشح التنفيذي | م. محمد أحمد حسن الشهري"
+                    : "Operational Performance & Executive Candidacy Dashboard | Eng. Mohammed Alshehri";
+
+                // Visual Identity Palette (Aligned with Dashboard)
+                const C = {
+                    bgDark: "0A1226",
+                    bgNavy: "121E3D",
+                    bgLight: "F8FAFC",
+                    cardLight: "FFFFFF",
+                    cardSoft: "F1F5F9",
+                    borderLight: "CBD5E1",
+                    borderDark: "273B6B",
+                    gold: "F59E0B",
+                    goldLight: "FCD34D",
+                    emerald: "10B981",
+                    emeraldLight: "A7F3D0",
+                    cyan: "0EA5E9",
+                    cyanLight: "BAE6FD",
+                    amber: "D97706",
+                    indigo: "6366F1",
+                    inkDark: "0F172A",
+                    inkMuted: "475569",
+                    white: "FFFFFF",
+                    slate100: "F1F5F9",
+                    slate300: "CBD5E1"
+                };
+
+                const fontFace = isAr ? "IBM Plex Sans Arabic" : "Plus Jakarta Sans";
+                const alignMain = isAr ? "right" : "left";
+                const alignOpp = isAr ? "left" : "right";
+
+                // Helper: Add consistent header & footer on content slides
+                function addSlideChrome(slide, sectionTag, slideTitle, slideSubtitle, pageNum) {
+                    slide.background = { color: C.bgLight };
+
+                    // Top Accent Bar
+                    slide.addShape(pptx.ShapeType.rect, {
+                        x: 0, y: 0, w: 13.333, h: 0.08,
+                        fill: { color: C.gold }, line: { type: "none" }
+                    });
+
+                    // Header Strip
+                    slide.addShape(pptx.ShapeType.rect, {
+                        x: 0, y: 0.08, w: 13.333, h: 0.92,
+                        fill: { color: C.bgDark }, line: { type: "none" }
+                    });
+
+                    // Kicker Badge
+                    slide.addText(sectionTag, {
+                        x: isAr ? 8.3 : 0.55, y: 0.14, w: 4.48, h: 0.24,
+                        fontFace, fontSize: 9.5, bold: true, color: C.goldLight,
+                        align: alignMain, rtlMode: isAr
+                    });
+
+                    // Main Slide Title
+                    slide.addText(slideTitle, {
+                        x: isAr ? 4.2 : 0.55, y: 0.36, w: 8.58, h: 0.36,
+                        fontFace, fontSize: 16.5, bold: true, color: C.white,
+                        align: alignMain, rtlMode: isAr
+                    });
+
+                    // Subtitle
+                    if (slideSubtitle) {
+                        slide.addText(slideSubtitle, {
+                            x: isAr ? 2.5 : 0.55, y: 0.71, w: 10.28, h: 0.24,
+                            fontFace, fontSize: 9.5, color: C.slate300,
+                            align: alignMain, rtlMode: isAr
+                        });
+                    }
+
+                    // Footer Bar
+                    slide.addShape(pptx.ShapeType.line, {
+                        x: 0.55, y: 7.05, w: 12.233, h: 0,
+                        line: { color: C.borderLight, width: 1 }
+                    });
+
+                    slide.addText(stripHtmlTags(dict.footer_copy), {
+                        x: isAr ? 1.5 : 0.55, y: 7.1, w: 10.2, h: 0.28,
+                        fontFace, fontSize: 8.5, color: C.inkMuted,
+                        align: alignMain, rtlMode: isAr
+                    });
+
+                    slide.addText(`${pageNum}`, {
+                        x: isAr ? 0.55 : 11.98, y: 7.1, w: 0.8, h: 0.28,
+                        fontFace, fontSize: 9, bold: true, color: C.amber,
+                        align: alignOpp, rtlMode: isAr
+                    });
+                }
+
+                let slideCounter = 1;
+
+                // =====================================================================
+                // SLIDE 1: HERO & EXECUTIVE CANDIDACY OVERVIEW
+                // =====================================================================
+                const s1 = pptx.addSlide();
+                slideCounter = 1;
+                s1.background = { color: C.bgDark };
+
+                s1.addShape(pptx.ShapeType.rect, {
+                    x: 0, y: 0, w: 13.333, h: 0.1,
+                    fill: { color: C.gold }, line: { type: "none" }
+                });
+
+                // Target Badge
+                s1.addShape(pptx.ShapeType.roundRect, {
+                    x: isAr ? 6.4 : 0.55, y: 0.35, w: 6.38, h: 0.38,
+                    fill: { color: C.bgNavy }, line: { color: C.gold, width: 1 }
+                });
+                s1.addText(dict.hero_target_badge, {
+                    x: isAr ? 6.5 : 0.65, y: 0.38, w: 6.18, h: 0.32,
+                    fontFace, fontSize: 10.5, bold: true, color: C.goldLight,
+                    align: alignMain, rtlMode: isAr
+                });
+
+                // Candidate Name
+                s1.addText(dict.hero_name, {
+                    x: isAr ? 4.2 : 0.55, y: 0.82, w: 8.58, h: 0.62,
+                    fontFace, fontSize: 28, bold: true, color: C.white,
+                    align: alignMain, rtlMode: isAr
+                });
+
+                // Specialty
+                s1.addText(dict.hero_specialty, {
+                    x: isAr ? 4.2 : 0.55, y: 1.44, w: 8.58, h: 0.35,
+                    fontFace, fontSize: 12, bold: true, color: C.emeraldLight,
+                    align: alignMain, rtlMode: isAr
+                });
+
+                // Quick Pills
+                s1.addShape(pptx.ShapeType.roundRect, {
+                    x: isAr ? 9.75 : 0.55, y: 1.86, w: 3.03, h: 0.36,
+                    fill: { color: C.bgNavy }, line: { color: C.borderDark, width: 1 }
+                });
+                s1.addText(dict.hero_exp_pill, {
+                    x: isAr ? 9.82 : 0.62, y: 1.89, w: 2.89, h: 0.3,
+                    fontFace, fontSize: 9.5, bold: true, color: C.white,
+                    align: "center", rtlMode: isAr
+                });
+
+                s1.addShape(pptx.ShapeType.roundRect, {
+                    x: isAr ? 5.35 : 3.72, y: 1.86, w: 4.28, h: 0.36,
+                    fill: { color: C.bgNavy }, line: { color: C.borderDark, width: 1 }
+                });
+                s1.addText(dict.hero_deg_pill, {
+                    x: isAr ? 5.42 : 3.79, y: 1.89, w: 4.14, h: 0.3,
+                    fontFace, fontSize: 9.5, bold: true, color: C.white,
+                    align: "center", rtlMode: isAr
+                });
+
+                // Right / Left Contact & Links Panel
+                const panelX = isAr ? 0.55 : 9.48;
+                s1.addShape(pptx.ShapeType.roundRect, {
+                    x: panelX, y: 0.35, w: 3.3, h: 2.38,
+                    fill: { color: C.bgNavy }, line: { color: C.borderDark, width: 1 }
+                });
+                s1.addText(`${dict.contact_loc} | ${dict.org_short}`, {
+                    x: panelX + 0.15, y: 0.46, w: 3.0, h: 0.34,
+                    fontFace, fontSize: 10.5, bold: true, color: C.goldLight,
+                    align: alignMain, rtlMode: isAr
+                });
+                s1.addText({
+                    text: PHONE_DISPLAY,
+                    options: { hyperlink: { url: PHONE_LINK, tooltip: PHONE_DISPLAY } }
+                }, {
+                    x: panelX + 0.15, y: 0.85, w: 3.0, h: 0.34,
+                    fontFace: "Plus Jakarta Sans", fontSize: 10.5, bold: true, color: C.emeraldLight,
+                    align: "left", rtlMode: false
+                });
+                s1.addText({
+                    text: EMAIL_ADDR,
+                    options: { hyperlink: { url: EMAIL_LINK, tooltip: EMAIL_ADDR } }
+                }, {
+                    x: panelX + 0.15, y: 1.24, w: 3.0, h: 0.34,
+                    fontFace: "Plus Jakarta Sans", fontSize: 9.5, bold: true, color: C.cyanLight,
+                    align: "left", rtlMode: false
+                });
+                s1.addText({
+                    text: dict.hero_dashboard_btn,
+                    options: { hyperlink: { url: DASHBOARD_URL, tooltip: DASHBOARD_URL } }
+                }, {
+                    x: panelX + 0.15, y: 1.66, w: 3.0, h: 0.42,
+                    fontFace, fontSize: 10, bold: true, color: C.gold,
+                    align: alignMain, rtlMode: isAr
+                });
+                s1.addText({
+                    text: EXECUTIVE_PROFILE_URL,
+                    options: { hyperlink: { url: EXECUTIVE_PROFILE_URL, tooltip: EXECUTIVE_PROFILE_URL } }
+                }, {
+                    x: panelX + 0.15, y: 2.12, w: 3.0, h: 0.42,
+                    fontFace: "Plus Jakarta Sans", fontSize: 8.5, color: C.slate300,
+                    align: "left", rtlMode: false
+                });
+
+                // Executive Statement Card
+                s1.addShape(pptx.ShapeType.roundRect, {
+                    x: 0.55, y: 2.9, w: 12.233, h: 3.95,
+                    fill: { color: C.bgNavy }, line: { color: C.gold, width: 1.2 }
+                });
+                s1.addText(`${dict.pitch_title} — [${dict.pitch_tag}]`, {
+                    x: 0.75, y: 3.02, w: 11.833, h: 0.34,
+                    fontFace, fontSize: 12.5, bold: true, color: C.goldLight,
+                    align: alignMain, rtlMode: isAr
+                });
+                s1.addText(stripHtmlTags(dict.pitch_body), {
+                    x: 0.75, y: 3.4, w: 11.833, h: 1.85,
+                    fontFace, fontSize: 10.5, color: C.white,
+                    align: alignMain, rtlMode: isAr, valign: "top"
+                });
+                s1.addShape(pptx.ShapeType.line, {
+                    x: 0.75, y: 5.34, w: 11.833, h: 0,
+                    line: { color: C.borderDark, width: 1 }
+                });
+                s1.addText(stripHtmlTags(dict.pitch_strategic_add), {
+                    x: 0.75, y: 5.44, w: 11.833, h: 1.0,
+                    fontFace, fontSize: 10, bold: true, color: C.emeraldLight,
+                    align: alignMain, rtlMode: isAr, valign: "top"
+                });
+                s1.addText({
+                    text: `${dict.dashboard_link_label}: ${DASHBOARD_URL}`,
+                    options: { hyperlink: { url: DASHBOARD_URL, tooltip: DASHBOARD_URL } }
+                }, {
+                    x: 0.75, y: 6.46, w: 11.833, h: 0.3,
+                    fontFace, fontSize: 9.5, bold: true, color: C.goldLight,
+                    align: alignMain, rtlMode: isAr
+                });
+
+                // =====================================================================
+                // SLIDE 2: STRATEGIC FRAMEWORK & 4 NOMINATION PILLARS
+                // =====================================================================
+                slideCounter++;
+                const s2 = pptx.addSlide();
+                addSlideChrome(
+                    s2,
+                    dict.pillars_heading,
+                    isAr ? "الإطار الاستراتيجي ومرتكزات التميز للترشح" : "Strategic Framework & Core Candidacy Pillars",
+                    `${dict.hero_name} — ${dict.hero_target_badge}`,
+                    slideCounter
+                );
+
+                // 4 Strategic Framework Boxes
+                const fwItems = [
+                    { raw: dict.fw_vision, accent: C.gold },
+                    { raw: dict.fw_mission, accent: C.emerald },
+                    { raw: dict.fw_values, accent: C.cyan },
+                    { raw: dict.fw_goals, accent: C.amber }
+                ];
+                fwItems.forEach((fw, idx) => {
+                    const col = idx % 2;
+                    const row = Math.floor(idx / 2);
+                    const xPos = isAr
+                        ? (col === 0 ? 6.82 : 0.55)
+                        : (col === 0 ? 0.55 : 6.82);
+                    const yPos = 1.18 + row * 1.02;
+
+                    s2.addShape(pptx.ShapeType.roundRect, {
+                        x: xPos, y: yPos, w: 5.96, h: 0.9,
+                        fill: { color: C.cardLight }, line: { color: fw.accent, width: 1.2 }
+                    });
+                    s2.addText(stripHtmlTags(fw.raw), {
+                        x: xPos + 0.14, y: yPos + 0.08, w: 5.68, h: 0.74,
+                        fontFace, fontSize: 9.8, color: C.inkDark,
+                        align: alignMain, rtlMode: isAr, valign: "middle"
+                    });
+                });
+
+                // 4 Nomination Pillars Cards
+                nominationPillarsData.forEach((p, idx) => {
+                    const xPos = isAr
+                        ? 9.88 - idx * 3.11
+                        : 0.55 + idx * 3.11;
+                    const yPos = 3.35;
+
+                    s2.addShape(pptx.ShapeType.roundRect, {
+                        x: xPos, y: yPos, w: 2.9, h: 3.45,
+                        fill: { color: C.bgDark }, line: { color: C.borderDark, width: 1 }
+                    });
+                    s2.addText(`${p.metric}  ${isAr ? p.unitAr : p.unitEn}`, {
+                        x: xPos + 0.14, y: yPos + 0.16, w: 2.62, h: 0.42,
+                        fontFace, fontSize: 15, bold: true, color: C.goldLight,
+                        align: alignMain, rtlMode: isAr
+                    });
+                    s2.addText(isAr ? p.titleAr : p.titleEn, {
+                        x: xPos + 0.14, y: yPos + 0.65, w: 2.62, h: 0.75,
+                        fontFace, fontSize: 11, bold: true, color: C.white,
+                        align: alignMain, rtlMode: isAr, valign: "top"
+                    });
+                    s2.addText(isAr ? p.descAr : p.descEn, {
+                        x: xPos + 0.14, y: yPos + 1.48, w: 2.62, h: 1.75,
+                        fontFace, fontSize: 9.8, color: C.slate300,
+                        align: alignMain, rtlMode: isAr, valign: "top"
+                    });
+                });
+
+                // =====================================================================
+                // SLIDE 3: MISSION & VISION (SECTION 03)
+                // =====================================================================
+                slideCounter++;
+                const s3 = pptx.addSlide();
+                addSlideChrome(
+                    s3,
+                    isAr ? "03 • الرسالة والرؤية المهنية" : "03 • Professional Mission & Vision",
+                    isAr ? "الرسالة المهنية والرؤية المهنية لقسم العمليات والصيانة" : "Professional Mission & Vision for Operations & Maintenance",
+                    `${dict.mission_kicker} • ${dict.vision_kicker}`,
+                    slideCounter
+                );
+
+                // Mission Card
+                const mX = isAr ? 6.82 : 0.55;
+                s3.addShape(pptx.ShapeType.roundRect, {
+                    x: mX, y: 1.25, w: 5.96, h: 5.5,
+                    fill: { color: C.cardLight }, line: { color: C.emerald, width: 1.5 }
+                });
+                s3.addShape(pptx.ShapeType.rect, {
+                    x: mX, y: 1.25, w: 5.96, h: 0.55,
+                    fill: { color: C.emerald }, line: { type: "none" }
+                });
+                s3.addText(dict.mission_title, {
+                    x: mX + 0.18, y: 1.32, w: 5.6, h: 0.4,
+                    fontFace, fontSize: 13, bold: true, color: C.white,
+                    align: alignMain, rtlMode: isAr
+                });
+                s3.addText(dict.mission_text, {
+                    x: mX + 0.22, y: 1.98, w: 5.52, h: 4.55,
+                    fontFace, fontSize: 11, color: C.inkDark,
+                    align: alignMain, rtlMode: isAr, valign: "top"
+                });
+
+                // Vision Card
+                const vX = isAr ? 0.55 : 6.82;
+                s3.addShape(pptx.ShapeType.roundRect, {
+                    x: vX, y: 1.25, w: 5.96, h: 5.5,
+                    fill: { color: C.cardLight }, line: { color: C.gold, width: 1.5 }
+                });
+                s3.addShape(pptx.ShapeType.rect, {
+                    x: vX, y: 1.25, w: 5.96, h: 0.55,
+                    fill: { color: C.gold }, line: { type: "none" }
+                });
+                s3.addText(dict.vision_title, {
+                    x: vX + 0.18, y: 1.32, w: 5.6, h: 0.4,
+                    fontFace, fontSize: 13, bold: true, color: C.inkDark,
+                    align: alignMain, rtlMode: isAr
+                });
+                s3.addText(dict.vision_text, {
+                    x: vX + 0.22, y: 1.98, w: 5.52, h: 4.55,
+                    fontFace, fontSize: 11, color: C.inkDark,
+                    align: alignMain, rtlMode: isAr, valign: "top"
+                });
+
+                // =====================================================================
+                // SLIDE 4: ACADEMIC QUALIFICATIONS (SECTION 01 - ALL 5)
+                // =====================================================================
+                slideCounter++;
+                const s4 = pptx.addSlide();
+                addSlideChrome(
+                    s4,
+                    dict.sec1_kicker,
+                    dict.sec1_title,
+                    dict.sec1_badge,
+                    slideCounter
+                );
+
+                const qualTableRows = [
+                    [
+                        { text: isAr ? "الحالة / السنة" : "Year / Status", options: { fill: { color: C.bgDark }, color: C.goldLight, bold: true, align: "center" } },
+                        { text: isAr ? "المؤهل العلمي" : "Qualification", options: { fill: { color: C.bgDark }, color: C.white, bold: true, align: alignMain } },
+                        { text: isAr ? "الجهة المانحة / الفئة" : "Institution / Category", options: { fill: { color: C.bgDark }, color: C.emeraldLight, bold: true, align: alignMain } }
+                    ]
+                ];
+
+                qualificationsData.forEach(q => {
+                    const isActive = q.status === "active";
+                    qualTableRows.push([
+                        {
+                            text: isAr ? q.yearAr : q.yearEn,
+                            options: {
+                                fill: { color: isActive ? "FEF3C7" : C.cardSoft },
+                                color: isActive ? C.amber : C.inkDark,
+                                bold: true,
+                                align: "center"
+                            }
+                        },
+                        {
+                            text: isAr ? q.degreeAr : q.degreeEn,
+                            options: {
+                                fill: { color: isActive ? "FFFBEB" : C.cardLight },
+                                color: C.inkDark,
+                                bold: true,
+                                align: alignMain
+                            }
+                        },
+                        {
+                            text: isAr ? q.instAr : q.instEn,
+                            options: {
+                                fill: { color: isActive ? "FFFBEB" : C.cardLight },
+                                color: C.inkMuted,
+                                align: alignMain
+                            }
+                        }
+                    ]);
+                });
+
+                const tableColsOrdered = isAr ? [...qualTableRows[0]].reverse() : qualTableRows[0];
+                const orderedQualRows = [
+                    tableColsOrdered,
+                    ...qualTableRows.slice(1).map(r => isAr ? [...r].reverse() : r)
+                ];
+
+                s4.addTable(orderedQualRows, {
+                    x: 0.55, y: 1.25, w: 12.233, h: 5.45,
+                    fontFace, fontSize: 11,
+                    border: { pt: 1, color: C.borderLight },
+                    colW: isAr ? [7.133, 3.3, 1.8] : [1.8, 3.3, 7.133],
+                    rtlMode: isAr
+                });
+
+                // =====================================================================
+                // SLIDE 5: WORK EXPERIENCE TIMELINE PART 1 (2025 - 2019)
+                // =====================================================================
+                slideCounter++;
+                const s5 = pptx.addSlide();
+                addSlideChrome(
+                    s5,
+                    dict.sec5_kicker,
+                    `${dict.sec5_title} (2025 – 2019)`,
+                    dict.sec5_sub,
+                    slideCounter
+                );
+
+                const expPart1 = workExperienceData.slice(0, 3);
+                expPart1.forEach((w, idx) => {
+                    const yPos = 1.22 + idx * 1.88;
+                    s5.addShape(pptx.ShapeType.roundRect, {
+                        x: 0.55, y: yPos, w: 12.233, h: 1.68,
+                        fill: { color: C.cardLight }, line: { color: w.active ? C.gold : C.emerald, width: 1.3 }
+                    });
+                    s5.addText(`${isAr ? w.periodAr : w.periodEn}   |   ${isAr ? w.tagAr : w.tagEn}`, {
+                        x: 0.78, y: yPos + 0.1, w: 11.77, h: 0.3,
+                        fontFace, fontSize: 10, bold: true, color: w.active ? C.amber : C.emerald,
+                        align: alignMain, rtlMode: isAr
+                    });
+                    s5.addText(isAr ? w.titleAr : w.titleEn, {
+                        x: 0.78, y: yPos + 0.42, w: 11.77, h: 0.38,
+                        fontFace, fontSize: 13, bold: true, color: C.inkDark,
+                        align: alignMain, rtlMode: isAr
+                    });
+                    s5.addText(isAr ? w.descAr : w.descEn, {
+                        x: 0.78, y: yPos + 0.84, w: 11.77, h: 0.72,
+                        fontFace, fontSize: 10.5, color: C.inkMuted,
+                        align: alignMain, rtlMode: isAr, valign: "top"
+                    });
+                });
+
+                // =====================================================================
+                // SLIDE 6: WORK EXPERIENCE TIMELINE PART 2 (2018 - 2011)
+                // =====================================================================
+                slideCounter++;
+                const s6 = pptx.addSlide();
+                addSlideChrome(
+                    s6,
+                    dict.sec5_kicker,
+                    `${dict.sec5_title} (2018 – 2011)`,
+                    dict.sec5_sub,
+                    slideCounter
+                );
+
+                const expPart2 = workExperienceData.slice(3);
+                expPart2.forEach((w, idx) => {
+                    const yPos = 1.18 + idx * 1.44;
+                    s6.addShape(pptx.ShapeType.roundRect, {
+                        x: 0.55, y: yPos, w: 12.233, h: 1.3,
+                        fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1.2 }
+                    });
+                    s6.addText(`${isAr ? w.periodAr : w.periodEn}   |   ${isAr ? w.tagAr : w.tagEn}`, {
+                        x: 0.78, y: yPos + 0.08, w: 11.77, h: 0.28,
+                        fontFace, fontSize: 9.8, bold: true, color: C.emerald,
+                        align: alignMain, rtlMode: isAr
+                    });
+                    s6.addText(isAr ? w.titleAr : w.titleEn, {
+                        x: 0.78, y: yPos + 0.36, w: 11.77, h: 0.36,
+                        fontFace, fontSize: 12, bold: true, color: C.inkDark,
+                        align: alignMain, rtlMode: isAr
+                    });
+                    s6.addText(isAr ? w.descAr : w.descEn, {
+                        x: 0.78, y: yPos + 0.74, w: 11.77, h: 0.48,
+                        fontFace, fontSize: 10, color: C.inkMuted,
+                        align: alignMain, rtlMode: isAr, valign: "top"
+                    });
+                });
+
+                // =====================================================================
+                // SLIDE 7: OPERATIONAL KPI SCENARIOS (ALL 3: BASELINE, DAY 30, DAY 90)
+                // =====================================================================
+                slideCounter++;
+                const s7 = pptx.addSlide();
+                addSlideChrome(
+                    s7,
+                    dict.cmd_kicker,
+                    `${dict.cmd_title} — ${isAr ? "جميع المراحل والسيناريوهات" : "All Scenarios & Phases"}`,
+                    dict.cmd_sub,
+                    slideCounter
+                );
+
+                const scenKeys = ["baseline", "day30", "day90"];
+                scenKeys.forEach((sKey, sIdx) => {
+                    const sc = kpiCommandData[sKey];
+                    const yRow = 1.18 + sIdx * 1.92;
+                    const isCurrent = currentScenario === sKey;
+
+                    s7.addShape(pptx.ShapeType.roundRect, {
+                        x: 0.55, y: yRow, w: 12.233, h: 1.76,
+                        fill: { color: isCurrent ? "FFFBEB" : C.cardLight },
+                        line: { color: isCurrent ? C.gold : C.borderLight, width: isCurrent ? 1.5 : 1 }
+                    });
+
+                    s7.addText(`${isAr ? sc.labelAr : sc.labelEn}${isCurrent ? (isAr ? " (المحدد حالياً)" : " (Active)") : ""}`, {
+                        x: isAr ? 9.2 : 0.72, y: yRow + 0.08, w: 3.4, h: 0.3,
+                        fontFace, fontSize: 11, bold: true, color: isCurrent ? C.amber : C.bgDark,
+                        align: alignMain, rtlMode: isAr
+                    });
+
+                    sc.cards.forEach((c, cIdx) => {
+                        const cardX = isAr
+                            ? 9.82 - cIdx * 2.98
+                            : 0.72 + cIdx * 2.98;
+                        const cardY = yRow + 0.42;
+
+                        s7.addShape(pptx.ShapeType.roundRect, {
+                            x: cardX, y: cardY, w: 2.86, h: 1.24,
+                            fill: { color: C.cardSoft }, line: { color: C.borderLight, width: 0.8 }
+                        });
+                        s7.addText(`${c.code}   |   ${c.val}`, {
+                            x: cardX + 0.1, y: cardY + 0.06, w: 2.66, h: 0.3,
+                            fontFace, fontSize: 11, bold: true, color: C.inkDark,
+                            align: alignMain, rtlMode: isAr
+                        });
+                        s7.addText(isAr ? c.titleAr : c.titleEn, {
+                            x: cardX + 0.1, y: cardY + 0.36, w: 2.66, h: 0.36,
+                            fontFace, fontSize: 9.5, bold: true, color: C.bgNavy,
+                            align: alignMain, rtlMode: isAr
+                        });
+                        s7.addText(isAr ? c.subAr : c.subEn, {
+                            x: cardX + 0.1, y: cardY + 0.72, w: 2.66, h: 0.46,
+                            fontFace, fontSize: 8.5, color: C.inkMuted,
+                            align: alignMain, rtlMode: isAr, valign: "top"
+                        });
+                    });
+                });
+
+                // =====================================================================
+                // SLIDES 8 & 9: PROPOSED IMPROVEMENT PLANS (ALL 4 PILLARS + ALL BULLETS)
+                // =====================================================================
+                for (let pIdx = 0; pIdx < 4; pIdx += 2) {
+                    slideCounter++;
+                    const sImp = pptx.addSlide();
+                    addSlideChrome(
+                        sImp,
+                        dict.sec3_kicker,
+                        dict.sec3_title,
+                        dict.sec3_sub,
+                        slideCounter
+                    );
+
+                    [pIdx, pIdx + 1].forEach((itemIdx, slot) => {
+                        const imp = improvementsData[itemIdx];
+                        if (!imp) return;
+                        const xPos = isAr ? (slot === 0 ? 6.82 : 0.55) : (slot === 0 ? 0.55 : 6.82);
+                        const yPos = 1.22;
+
+                        sImp.addShape(pptx.ShapeType.roundRect, {
+                            x: xPos, y: yPos, w: 5.96, h: 5.6,
+                            fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1.2 }
+                        });
+                        sImp.addShape(pptx.ShapeType.rect, {
+                            x: xPos, y: yPos, w: 5.96, h: 0.46,
+                            fill: { color: C.bgDark }, line: { type: "none" }
+                        });
+                        sImp.addText(`#${imp.num}  •  ${isAr ? imp.badgeAr : imp.badgeEn}`, {
+                            x: xPos + 0.16, y: yPos + 0.08, w: 5.64, h: 0.3,
+                            fontFace, fontSize: 10.5, bold: true, color: C.goldLight,
+                            align: alignMain, rtlMode: isAr
+                        });
+                        sImp.addText(isAr ? imp.titleAr : imp.titleEn, {
+                            x: xPos + 0.18, y: yPos + 0.56, w: 5.6, h: 0.75,
+                            fontFace, fontSize: 12, bold: true, color: C.inkDark,
+                            align: alignMain, rtlMode: isAr, valign: "top"
+                        });
+
+                        const pts = isAr ? imp.pointsAr : imp.pointsEn;
+                        const bulletText = pts.map(pt => `• ${pt}`).join("\n\n");
+                        sImp.addText(bulletText, {
+                            x: xPos + 0.2, y: yPos + 1.4, w: 5.56, h: 4.05,
+                            fontFace, fontSize: 10.3, color: C.inkMuted,
+                            align: alignMain, rtlMode: isAr, valign: "top"
+                        });
+                    });
+                }
+
+                // =====================================================================
+                // SLIDE 10: EDITABLE CHARTS (EXPERIENCE DISTRIBUTION + KPI IMPACT)
+                // =====================================================================
+                slideCounter++;
+                const sCharts = pptx.addSlide();
+                addSlideChrome(
+                    sCharts,
+                    `${dict.chart_dist_kicker} • ${dict.sec6_kicker}`,
+                    isAr ? "توزيع سنوات الخبرة ومؤشرات التحسن المستهدفة (رسوم قابلة للتعديل)" : "Experience Distribution & Target KPIs (Editable PowerPoint Charts)",
+                    `${dict.chart_dist_sub} | ${isAr ? kpiCommandData[currentScenario].chartTitleAr : kpiCommandData[currentScenario].chartTitleEn}`,
+                    slideCounter
+                );
+
+                const distChartLabels = isAr
+                    ? ['العمليات والصيانة', 'التخطيط والإنشاءات والتحسين', 'المشاريع وأتمتة الشبكات']
+                    : ['Operations & Maintenance', 'Planning, Const. & Optimization', 'Projects & Grid Automation'];
+
+                const doughnutChartData = [{
+                    name: isAr ? "سنوات الخبرة" : "Years",
+                    labels: distChartLabels,
+                    values: [7, 6, 3]
+                }];
+
+                const dChartX = isAr ? 7.75 : 0.55;
+                sCharts.addShape(pptx.ShapeType.roundRect, {
+                    x: dChartX, y: 1.22, w: 5.03, h: 5.58,
+                    fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1 }
+                });
+                sCharts.addText(dict.chart_dist_title, {
+                    x: dChartX + 0.15, y: 1.32, w: 4.73, h: 0.36,
+                    fontFace, fontSize: 11.5, bold: true, color: C.inkDark,
+                    align: alignMain, rtlMode: isAr
+                });
+                sCharts.addChart(pptx.ChartType.doughnut, doughnutChartData, {
+                    x: dChartX + 0.2, y: 1.78, w: 4.63, h: 4.2,
+                    holeSize: 55,
+                    showLegend: true,
+                    legendPos: "b",
+                    showTitle: false
+                });
+                sCharts.addText(
+                    isAr
+                        ? "العمليات والصيانة: 7 سنوات (44%) • التخطيط والإنشاءات والتحسين: 6 سنوات (37%) • المشاريع وأتمتة الشبكات: 3 سنوات (19%)"
+                        : "Operations & Maintenance: 7 yrs (44%) • Planning, Const. & Opt.: 6 yrs (37%) • Projects & Automation: 3 yrs (19%)",
+                    {
+                        x: dChartX + 0.15, y: 6.08, w: 4.73, h: 0.62,
+                        fontFace, fontSize: 8.8, color: C.inkMuted,
+                        align: alignMain, rtlMode: isAr
+                    }
+                );
+
+                const kpiChartLabels = isAr
+                    ? ['الموثوقية والكفاءة ورضا العملاء (%)', 'الأتمتة والمعايير (%)', 'خفض الفاقد والتكاليف (%)', 'خفض الانقطاعات والبلاغات (%)']
+                    : ['Reliability, Efficiency & Satisfaction (%)', 'Automation & Standards (%)', 'Loss & OPEX Cut (%)', 'Outages & Reports Cut (%)'];
+
+                const barChartData = [{
+                    name: isAr ? kpiCommandData[currentScenario].labelAr : kpiCommandData[currentScenario].labelEn,
+                    labels: kpiChartLabels,
+                    values: kpiCommandData[currentScenario].chartValues
+                }];
+
+                const bChartX = isAr ? 0.55 : 5.82;
+                sCharts.addShape(pptx.ShapeType.roundRect, {
+                    x: bChartX, y: 1.22, w: 6.96, h: 5.58,
+                    fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1 }
+                });
+                sCharts.addText(isAr ? kpiCommandData[currentScenario].chartTitleAr : kpiCommandData[currentScenario].chartTitleEn, {
+                    x: bChartX + 0.18, y: 1.32, w: 6.6, h: 0.36,
+                    fontFace, fontSize: 11.5, bold: true, color: C.inkDark,
+                    align: alignMain, rtlMode: isAr
+                });
+                sCharts.addChart(pptx.ChartType.bar, barChartData, {
+                    x: bChartX + 0.25, y: 1.82, w: 6.46, h: 4.35,
+                    barDir: "col",
+                    showLegend: true,
+                    legendPos: "b",
+                    valAxisMaxVal: 110,
+                    showTitle: false
+                });
+                sCharts.addText(dict.sec6_chart_sub, {
+                    x: bChartX + 0.18, y: 6.24, w: 6.6, h: 0.48,
+                    fontFace, fontSize: 8.5, color: C.inkMuted,
+                    align: alignMain, rtlMode: isAr
+                });
+
+                // =====================================================================
+                // SLIDE 11: DIGITAL CAPABILITIES, LANGUAGES & COMMITTEE BRIEF
+                // =====================================================================
+                slideCounter++;
+                const s11 = pptx.addSlide();
+                addSlideChrome(
+                    s11,
+                    dict.sec6_num_kicker,
+                    `${dict.tools_heading} & ${dict.modal_title}`,
+                    `${dict.dashboard_card_title} — ${DASHBOARD_URL}`,
+                    slideCounter
+                );
+
+                // Dashboard Link Banner
+                s11.addShape(pptx.ShapeType.roundRect, {
+                    x: 0.55, y: 1.15, w: 12.233, h: 0.85,
+                    fill: { color: C.bgDark }, line: { color: C.gold, width: 1.2 }
+                });
+                s11.addText(dict.dashboard_card_desc, {
+                    x: isAr ? 3.4 : 0.72, y: 1.22, w: 9.2, h: 0.7,
+                    fontFace, fontSize: 9.5, color: C.white,
+                    align: alignMain, rtlMode: isAr, valign: "middle"
+                });
+                s11.addText({
+                    text: dict.dashboard_visit_btn,
+                    options: { hyperlink: { url: DASHBOARD_URL, tooltip: DASHBOARD_URL } }
+                }, {
+                    x: isAr ? 0.72 : 10.1, y: 1.35, w: 2.5, h: 0.42,
+                    fontFace, fontSize: 10, bold: true, color: C.goldLight,
+                    align: "center", rtlMode: isAr
+                });
+
+                // Digital Tools (6 items)
+                const toolsX = isAr ? 5.35 : 0.55;
+                digitalToolsData.forEach((tool, idx) => {
+                    const col = idx % 2;
+                    const row = Math.floor(idx / 2);
+                    const tx = isAr
+                        ? (col === 0 ? 9.12 : 5.35)
+                        : (col === 0 ? 0.55 : 4.22);
+                    const ty = 2.15 + row * 1.56;
+
+                    s11.addShape(pptx.ShapeType.roundRect, {
+                        x: tx, y: ty, w: 3.66, h: 1.42,
+                        fill: { color: C.cardLight }, line: { color: C.borderLight, width: 1 }
+                    });
+                    s11.addText(`${tool.pct}%   •   ${isAr ? tool.tagAr : tool.tagEn}`, {
+                        x: tx + 0.14, y: ty + 0.1, w: 3.38, h: 0.3,
+                        fontFace, fontSize: 10, bold: true, color: C.amber,
+                        align: alignMain, rtlMode: isAr
+                    });
+                    s11.addText(isAr ? tool.nameAr : tool.nameEn, {
+                        x: tx + 0.14, y: ty + 0.44, w: 3.38, h: 0.85,
+                        fontFace, fontSize: 10.2, bold: true, color: C.inkDark,
+                        align: alignMain, rtlMode: isAr, valign: "top"
+                    });
+                });
+
+                // Languages & Committee Brief Side Panel
+                const sideX = isAr ? 0.55 : 8.05;
+                s11.addShape(pptx.ShapeType.roundRect, {
+                    x: sideX, y: 2.15, w: 4.73, h: 4.65,
+                    fill: { color: C.cardSoft }, line: { color: C.emerald, width: 1.2 }
+                });
+                s11.addText(dict.lang_heading, {
+                    x: sideX + 0.16, y: 2.25, w: 4.41, h: 0.32,
+                    fontFace, fontSize: 10.5, bold: true, color: C.inkDark,
+                    align: alignMain, rtlMode: isAr
+                });
+                s11.addText(`${dict.lang_ar_name}: ${dict.lang_ar_desc} (100%)\n${dict.lang_en_name}: ${dict.lang_en_desc} (C1)`, {
+                    x: sideX + 0.16, y: 2.58, w: 4.41, h: 0.62,
+                    fontFace, fontSize: 9.5, bold: true, color: C.emerald,
+                    align: alignMain, rtlMode: isAr
+                });
+
+                s11.addText(dict.modal_title, {
+                    x: sideX + 0.16, y: 3.26, w: 4.41, h: 0.32,
+                    fontFace, fontSize: 10.5, bold: true, color: C.inkDark,
+                    align: alignMain, rtlMode: isAr
+                });
+
+                const briefPts = getModalPointsData(lang).map(b => `• ${b.label}: ${b.text}`).join("\n");
+                s11.addText(briefPts, {
+                    x: sideX + 0.16, y: 3.6, w: 4.41, h: 3.12,
+                    fontFace, fontSize: 8.8, color: C.inkMuted,
+                    align: alignMain, rtlMode: isAr, valign: "top"
+                });
+
+                const safeLang = isAr ? "AR" : "EN";
+                const fileName = `Executive_Candidacy_OM_Dashboard_${safeLang}.pptx`;
+                await pptx.writeFile({ fileName });
+
+                showToast(dict.pptx_success);
+            } catch (err) {
+                console.error("PPTX Export Error:", err);
+                showToast(dict.pptx_error);
+            }
+        }
+
         window.addEventListener('scroll', highlightActiveNav, { passive: true });
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') closeBriefModal();
@@ -1499,16 +2367,4 @@
 
         highlightActiveNav();
         window.addEventListener('DOMContentLoaded', () => {
-            renderNominationPillars();
-            renderKpiCommandCards();
-            renderQualifications();
-            renderWorkExperience();
-            renderImprovements();
-            renderDigitalTools();
-            renderModalPoints();
-            initCharts();
-            lucide.createIcons();
-        });
-    </script>
-</body>
-</html>
+            renderNominationPillars()
